@@ -1464,3 +1464,137 @@ integrations, the 18 `kind: lsp` entries, the profiles and the source pins
 are unchanged. No upstream package, binary, application, server, language
 server or MCP server was installed, configured or run, so `docs/LSP.md` is
 untouched and no MCP smoke result is recorded for this date.
+### 2026-11-28 candidate review
+
+Five repositories were added as reference-only entries from four batches of
+`gh api -X GET search/repositories` queries (43 targeted queries over recent
+push dates, topics and keywords: Python debugging and test selection, MCP
+servers, LSP bridges, rule-pack quality, skill signing, MCP regression gates,
+pytest plugins, web-framework skills and first-party agent tooling) plus four
+web searches for November 2026 official agent-tooling releases. Stars, push
+timestamps, SPDX licence identifiers, archive flags and default branches
+come from `gh api repos/<owner>/<repo>`, refreshed immediately before the
+write and again before the commit; the search API's `stargazers_count` was
+used only as a discovery signal (this pass again returned impossible values
+such as 14,163, 11,046, 8,892 and 4,628) and every candidate was re-queried
+singly. Every GitHub blob URL recorded in `evidence` was checked against the
+repository's recursive git tree and the `/contents` endpoint with `?ref=main`
+in the URL query string: 64 of 64 present. All five default branches are
+`main`, and `pushed_at` was cross-checked against the default branch's latest
+commit via `/branches` and `/commits`; none of the five push timestamps comes
+only from a side or automation branch.
+
+`failcast` (AL3XPI/failcast, `python-toolchain`, 0 stars, MIT) predicts which
+pytest tests a working-tree diff will break. A tree-sitter Python import
+graph cached in SQLite, git co-change and failure history feed a cold-start
+heuristic and, after 100 runs and 25 failures, a local 150-tree GBDT with
+Platt calibration; candidates are packed by calibrated probability over
+duration with an exploration slice, and an `rmcp` stdio server exposes
+`select_tests`, `run_fast_tests` and `explain_selection`. `crapkit` scores
+complexity times uncovered risk, `codecov-rust-mcp` reports patch coverage,
+`honest-tests` finds tests that cannot fail, `qikly` plants faults and
+`playwright-e2e` diagnoses an existing failure; none performs predictive
+test selection before the suite runs. The 80-PR PyGithub benchmark is an
+upstream self-report from CI JUnit XML.
+
+`briefcheck` (yulongwu-x/BriefCheck, `delivery-workflows`, 20 stars, MIT)
+verifies that every `path:line`, range, column and GitHub `#L` citation in a
+free-form AI PR review exists in the visible diff hunks on the new or `base`
+old side, flags deleted lines cited as new, out-of-hunk lines, unknown files
+and test logs whose commit SHA does not match the diff, and audits
+acceptance criteria with canonical judgments and CI exit gates. A
+zero-dependency Python CLI, four-tool stdio MCP server, Agent Skill and
+GitHub Action ship together. `code-review-gate` probes a review's reasoning,
+`open-code-review` and `code-review-and-quality` produce reviews, `snitch`
+detects weakened tests and `verdict-qa` governs QA findings; none verifies
+the references themselves.
+
+`vibe-breakpoint` (globalmpc/vibe-breakpoint, `framework-best-practices`,
+60 stars, MIT) load-tests an isolated copy of a web app to find its
+concurrency ceiling and which queries slow as data grows. A temporary copy
+drops every `.env` value and a named secret denylist, keeps only environment
+variable names, and runs the app, a `postgres:16` with a tmpfs data dir, a
+mock and `grafana/k6` on an internal Docker network with CPU and memory
+profiles; six stages ramp from 10 to 400 users, and `pg_stat_statements`
+plus `EXPLAIN` back the N+1, missing-index and full-table-read flags. The
+SKILL.md forbids inventing numbers, requires consent for image pulls and a
+10-15 minute run, and its no-Docker path must state `Nothing was measured`.
+`backendskills` from the same publisher is instruction guidance,
+`schemathesis` derives schema property tests and `ajiro-api` scans routes
+into YAML contracts; none measures capacity. v0.1 fixtures cover
+Express/Postgres and Next/Drizzle.
+
+`lean-verify` (hirosassa/lean-verify, `engineering-skills`, 52 stars, MIT)
+uses the Lean 4 theorem prover as a skill for small functions and single
+rewrite rules: look for a counterexample first with `bv_decide`, `plausible`
+or `#eval`, then prove the property with `bv_decide`, `omega`,
+`decide +kernel`, `simp` or induction, translate any counterexample back
+into a reproducing test and report a proof only as equivalence *in the
+model*. The SKILL.md documents `BitVec` wrapping, shift-width, signed
+division and floating-point modelling pitfalls and the cost of Mathlib and
+SAT solving. `systematic-debugging` and `verification-before-completion` are
+instruction-only, `hypothesis` generates runtime examples and `heki` and
+`pyscn` statically analyse Python; none answers a universal property. The
+skill is language-agnostic with Rust, C, Go and TypeScript examples rather
+than Python ones, so Python/Web code must be modelled by the agent.
+
+`toolwatch` (techdevfun/toolwatch, `security-tooling`, 0 stars, MIT)
+snapshots the local dev-tool trust surface - VS Code and Cursor extensions,
+Claude Code plugins and hook commands, Postman plugin directories, MCP
+servers and remote endpoint hosts, shell startup files and opt-in git hooks -
+into one JSON file with a SHA-256 fingerprint, then diffs additions and
+changes with exit code 1 for a committed CI baseline while removals stay
+informational unless `--strict`. The documented motivation is Postman
+12.33.4 silently installing Claude Code and Codex plugins, a SessionStart
+hook and a remote MCP endpoint. The README states the honest limits:
+detection, not protection; no sandboxing, blocking or maliciousness verdict;
+point-in-time single-machine snapshots; config surface only; Linux/macOS
+paths in v0.1.0. `mcp-doctor` validates configs, `ctxray` and
+`context-inspector` audit a session's loadout, `agentcheck` scans
+instruction files and `mcp-attest` proves authorization decisions; none
+answers what a third-party tool update changed. No published npm package yet.
+
+Rejected candidates fell into the usual groups. WebSearch re-surfaced only
+already-catalogued or out-of-scope first-party and aggregator material
+(`blackwell-systems/agent-lsp`, `github/github-mcp-server`,
+`anthropics/skills`, `wshobson/agents`, `martinholovsky/SOTA-skills`,
+`sickn33/agentic-awesome-skills`, `saizul/python-dev-skills`,
+`vercel-labs/ui`); a debugpy MCP server (`superyu99/debugger-mcp`) has no
+SPDX licence and stopped on 2026-11-08, and a tiny pdb/debugpy skill
+(`Verstige/python-node-debugging`, 7 KB, 0 stars) is too thin to fill the
+long-standing dedicated-Python-debugger gap. Context-loading provenance
+(`grandamenium/context-audit`) is covered by `ctxray`, `context-inspector`
+and `codex-config-doctor`; a signed skill registry and installer
+(`LIXIAO199115/skillrig`, 0 stars, self-described as the world's largest)
+overlaps `signet` and `skillcrew`; an append-only agent trace format
+(`MaxonT/TRACES.md`) overlaps `trajectory-ir` and `sessionflow`; an AI-output
+evaluation gate (`kalmardani/evalgate`) overlaps `eval-view` and
+`verdict-qa`; another pytest change-impact selector (`Ar9av/testscope`) is
+the same lane as the admitted `failcast`; MCP tool-contract snapshots
+(`hussain-alsaibai/tiny-mcp-contract`, `celaldrg/mcpdiff`) and MCP config
+scanners (`hasheramin5-cyber/MCPWatch`, `ai-martin-lau/haloguard`) follow the
+2026-11-16/22/27 decisions next to `mcp-assert`, `mcp-attest` and
+`mcpspan`; `rmax-ai/mcp-sdk-bench` has unfinished milestones and needs a
+model API key. Platform-specific or out-of-scope items include
+`shanselman/sandbox-mcp` (Windows Sandbox GUI testing),
+`yurirocha15/mcp-lldb` (LLDB C++ debugging), `abuild-project/ada-mcp-server`
+(Ada), `aklkbqx/serena-go` and `ryanwclark1/serena-shared` (Serena ports),
+`openlint/mcp` (OpenAPI lint tied to its platform),
+`globalmpc/vibe-preflight` and `vibe-bill` (security and cost preflight
+skills already covered), `sandbox-mcp`-style browser and phone agents, and
+several video, Blender, design-taste and 3D skill packs. The unreleased
+0-star LSP bridges (`qompassai/theodolite`, `AbysmalBiscuit/mcpls`), the
+C#-only `thomas-fazzari/roslyn-bridge-mcp`, previously rejected guardrails
+(`mde-pach/claude-forge`, `myoo-ai/cli`, `icp4u/xodb`), and repositories
+with no SPDX licence or `NOASSERTION` (`shinyobjectz/raea`,
+`lexifina/global-law`, and others) were excluded under the existing rules.
+
+All five additions are reference-only, so the 52 installable/configurable
+integrations, the 18 `kind: lsp` entries, the profiles and the source pins
+are unchanged. No upstream package, binary, application, server, language
+server or MCP server was installed, configured or run, so `docs/LSP.md` is
+untouched and no MCP smoke result is recorded for this date. The review did
+not cross midnight CST: the branch is `feat/catalog-daily-20261128`, and
+`checked_at`, `reviewed_at` and every document date are 2026-11-28. That
+branch name repeats the 2026-11-27 cross-midnight review's branch, which was
+already deleted after its merge, so reuse is safe (the 2026-11-21 precedent).
