@@ -779,3 +779,40 @@ Catalogue additions from the 2026-11-27 candidate review.
   The review ran across midnight CST: the branch is
   `feat/catalog-daily-20261128` while `checked_at`, `reviewed_at` and every
   document date are 2026-11-27, the date the review began.
+Catalogue additions from the 2026-11-28 candidate review.
+
+- Five reference-only entries, recorded from repository metadata, upstream
+  documentation, file trees and licence files only: `failcast`
+  (`python-toolchain`, predict which pytest tests a diff will break from a
+  local GBDT and tree-sitter import graph and run only the highest-yield
+  subset inside a time budget over CLI and MCP, 0 stars), `briefcheck`
+  (`delivery-workflows`, verify every path:line citation in an AI PR review
+  against real diff hunks and audit acceptance criteria against
+  revision-matched test logs, 20 stars), `vibe-breakpoint`
+  (`framework-best-practices`, load-test an isolated web-app copy with k6 and
+  a throwaway Postgres to find its concurrency ceiling, N+1 queries and
+  missing indexes, 60 stars), `lean-verify` (`engineering-skills`, use Lean 4
+  to find integer-overflow and bit-manipulation bugs with concrete
+  counterexamples and prove small optimizations equivalent, 52 stars) and
+  `toolwatch` (`security-tooling`, snapshot the local dev-tool trust surface
+  and fail a diff when an update silently added hooks, plugins or MCP
+  endpoints, 0 stars).
+- Catalog grows from 191 to 196 entries: 52 installable/configurable
+  integrations and 144 reference-only tools. The installable counts and the
+  18 LSP entries are unchanged; no recipe, adapter, profile, website template
+  or release asset was modified.
+- Stars, push timestamps, licences and archive flags are dated
+  `gh api repos/<owner>/<repo>` observations refreshed before the write and
+  again before the commit. All 64 GitHub blob links in the five evidence
+  lists were checked against each repository's recursive git tree and the
+  `/contents` endpoint, with `?ref=main` in the URL query string; all five
+  default branches are `main`, and each `pushed_at` was cross-checked against
+  its default branch's latest commit. Candidates with no SPDX licence or
+  `NOASSERTION` were excluded under the 2026-11-20 rule. No upstream package,
+  binary, application, server, language server or MCP server was installed,
+  configured or run, so no MCP smoke result is recorded for this date and
+  `docs/LSP.md` is untouched; the count of `kind: lsp` entries remains 18.
+  The review did not cross midnight CST: the branch is
+  `feat/catalog-daily-20261128` while `checked_at`, `reviewed_at` and every
+  document date are 2026-11-28; the branch name repeats the 2026-11-27
+  cross-midnight review's branch, already deleted after its merge.
