@@ -816,3 +816,49 @@ Catalogue additions from the 2026-11-28 candidate review.
   `feat/catalog-daily-20261128` while `checked_at`, `reviewed_at` and every
   document date are 2026-11-28; the branch name repeats the 2026-11-27
   cross-midnight review's branch, already deleted after its merge.
+
+Catalogue additions from the 2026-11-29 candidate review.
+
+- Five reference-only entries, recorded from repository metadata, upstream
+  documentation, file trees and licence files only: `sharpit`
+  (`python-toolchain`, a loopback-only FastAPI developer console with an
+  opt-in read-only MCP endpoint and fail-closed `pytest --sharpit` gates for
+  N+1 queries, query budgets and swallowed exceptions, 5 stars, Apache-2.0),
+  `debuganything` (`mcp-ecosystem`, black-box process observation over MCP
+  whose findings must cite evidence IDs, 14 stars, MIT), `nestjs-skills`
+  (`framework-best-practices`, official NestJS 12 Agent Skills for six
+  framework tasks, 170 stars, MIT), `reliability-skills` (`skill-ecosystem`,
+  forge a per-repository pre-coding reliability SKILL.md from the agent SDKs
+  in the dependency manifests, 67 stars, Apache-2.0) and `uncut`
+  (`delivery-workflows`, a headless lossless agent harness that errors on
+  provider truncation rather than returning a partial answer, 102 stars, MIT).
+
+- Catalog grows from 196 to 201 entries: 52 installable/configurable
+  integrations and 149 reference-only tools. The installable counts, the 18
+  LSP entries, the profiles, the source pins, every install recipe and every
+  release asset are unchanged; no adapter, website template or runtime script
+  was modified.
+
+- Stars, push timestamps, SPDX licences, archive flags and default branches
+  come from `gh api repos/<owner>/<repo>`, refreshed immediately before the
+  write and again before the commit; the search API's `stargazers_count` was
+  used only as a discovery signal. All 77 GitHub blob links in the five
+  evidence lists were checked against each repository's recursive git tree and
+  re-checked against the `/contents` endpoint, with `?ref=main` for four
+  repositories and `?ref=master` for `nestjs/agent-skills`. Two repo-level
+  `pushed_at` values were cross-checked against the default branch head:
+  `shreyassaw5394/debuganything` is later than its `main` head because side
+  branches and the v1.1.0 tag were pushed afterwards, and
+  `trustabl/agent-reliability-skills` moved during the review while an
+  automated download-history pull request merged. Candidates with no SPDX
+  licence, `NOASSERTION`, retired status or a hidden duplicate upstream were
+  excluded under the existing rules.
+
+- No upstream package, binary, application, server, language server or MCP
+  server was installed, configured or run, so no MCP smoke result is recorded
+  for this date and `docs/LSP.md` is untouched; the count of `kind: lsp`
+  entries remains 18. The review began 2026-11-29 at 23:31 CST and the write
+  and merge completed after midnight, so following the 2026-11-27 precedent
+  the branch is `feat/catalog-daily-20261130` while `checked_at`,
+  `reviewed_at` and every document date are 2026-11-29, the date the review
+  began.

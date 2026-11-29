@@ -1598,3 +1598,147 @@ not cross midnight CST: the branch is `feat/catalog-daily-20261128`, and
 `checked_at`, `reviewed_at` and every document date are 2026-11-28. That
 branch name repeats the 2026-11-27 cross-midnight review's branch, which was
 already deleted after its merge, so reuse is safe (the 2026-11-21 precedent).
+
+### 2026-11-29 candidate review
+
+Five repositories were added as reference-only entries from several batches of
+`gh api -X GET search/repositories` queries over recent push dates, topics and
+keywords (MCP servers and DAP debuggers, LSP bridges, Python
+pytest/packaging/type-checking/coverage tooling, coding-agent skills and rule
+packs, official Agent Skills corpora, MCP gates and observability, skill
+provenance and supply chain, FastAPI/Django/SQLAlchemy and migration skills,
+security scanning, semantic code indexes and context-budget or lossless
+harnesses) plus web searches for November 2026 official agent-tooling
+releases. The web channel mostly returned already catalogued corpora
+(`anthropics/skills`, `wdm0006/python-skills`) or broad multi-framework skill
+dumps, so it contributed no addition. As in previous passes, `gh search repos`
+parsed `created:` and `pushed:` qualifiers unreliably and the plain `gh api`
+search endpoint was used; several long multi-word queries returned nothing and
+were replaced with shorter keyword, topic, star and pushed-date combinations.
+
+Stars, push timestamps, SPDX licence identifiers, archive flags, creation
+dates and default branches come from `gh api repos/<owner>/<repo>` for each
+admitted repository, refreshed immediately before the write and again before
+the commit; the search API's `stargazers_count` was used only as a discovery
+signal and every candidate was re-queried singly. Every GitHub blob URL
+recorded in `evidence` was validated against the repository's recursive git
+tree on its default branch and re-checked against the `/contents` endpoint
+with an explicit `?ref=` in the URL query string: 77 blob links, all present
+(15 sharpit, 19 debuganything, 14 nestjs-skills, 15 reliability-skills, 14
+uncut). Four default branches are `main`; `nestjs/agent-skills` uses `master`,
+so its evidence links use `master`. Two transient TLS handshake timeouts were
+retried, and one repository whose `pushed_at` moved during the review was
+re-queried with its `main` head commit checked to explain the difference.
+
+`sharpit` (`python-toolchain`, 5 stars, Apache-2.0) fills the
+runtime-observation gap next to `devlogs` (runtime logs over MCP), `ajiro-api`
+(per-endpoint YAML regression tests), `schemathesis` (schema-derived property
+tests) and `honest-tests`/`qikly` (test-quality audits). One
+`sharpit.install(app)` call mounts `/sharpit` and `/sharpit/api`; the README
+documents a dev-signal activation requirement, loopback-only access,
+cross-site refusal, secret masking and a bearer token for non-localhost peers.
+`src/sharpit/engine/mcp.py` implements a read-only POST-only Streamable-HTTP
+subset with bounded buffers, and the agent connection reference lists
+availability-driven tools (`get_overview`, `get_request_profile`,
+`get_sql_traces`, `get_exceptions`, `get_http_routes`, `get_runtime_insights`)
+plus a retention-eviction warning. `docs/pytest-safety-gate.md` specifies
+fail-closed behaviour on unknown or incomplete capture, PARTIAL advisors,
+baselines, `--sharpit-report-only` and preservation of pytest's exit status.
+Read: API metadata, README, LICENSE, pyproject.toml, CHANGELOG.md,
+CONTRIBUTING.md, AGENTS.md, action.yml, three advisor/gate documents, the MCP
+engine, its golden test, the MCP reference and CI.
+
+`debuganything` (`mcp-ecosystem`, 14 stars, MIT) is the black-box layer before
+a step-through debugger. `mcp-ade` already records nine debug adapters and 52
+language servers behind one MCP server, and the two well-starred DAP debuggers
+found in this pass (`debugmcp/mcp-debugger`, `microsoft/DebugMCP`) were
+therefore excluded as duplicate scenarios; Debug Anything's own README
+recommends `mcp-debugger` in `suggested_next` once a frame is localized.
+`docs/mcp-contracts.md` and `src/contracts.ts` enforce that a `Finding`
+without `evidence_ids` is rejected and that inferred confidence must be
+stated; targets are abstract (`pid`, `container`, `pod`, `command`) and
+adapters wrap strace, py-spy, perf, lsof, tcpdump and Node's inspector.
+`docs/safety.md` documents read-only by default, consent-gated
+`capture_traffic`, the Node SIGUSR1 inspector side effect, hard caps and brief
+ptrace pauses; `docs/workflows.md` describes `init` committing `.mcp.json` and
+an AGENTS.md rule for team-wide adoption. Read: API metadata, README, LICENSE,
+SECURITY.md, DISCLAIMER.md, CHANGELOG.md, CONTRIBUTING.md, package.json,
+server.json, five contract/workflow/safety/CLI documents, four TypeScript
+sources, the SKILL.md and CI.
+
+`nestjs-skills` (`framework-best-practices`, 170 stars, MIT) is a first-party
+framework publisher's Agent Skills corpus, deliberately narrow rather than
+another large multi-topic skill dump. It joins `fastapi-patterns`,
+`django-patterns`, `springboot-patterns` and `nextjs-turbopack` on the Web
+side, but is maintained against released NestJS 12 packages: the `nestjs`
+skill requires checking `npm ls @nestjs/core`, indexing
+`https://docs.nestjs.com/llms.txt` and fetching one chapter's `.md` instead of
+remembered older paths; the validation recipe separates
+`StandardSchemaValidationPipe` (Standard Schema/Zod) from `ValidationPipe`
+(class-validator). `npx @nestjs/skills add` installs into `.agents/skills/`,
+`.claude/skills/` or `.cursor/skills/` with a `.nestjs-skills` marker, and
+`scripts/validate.js` checks frontmatter, links and that five manifest
+versions agree. Its default branch is `master`. Read: API metadata, README,
+LICENSE, package.json, the CLI, the release validator and its test, five
+SKILL.md files, a validation recipe, the marketplace manifest and CI.
+
+`reliability-skills` (`skill-ecosystem`, 67 stars, Apache-2.0) is the
+generating counterpart of the recorded auditing tools (`skillspector`,
+`skillevaluator`, `skillsaw`, `signet`, `acumen`) and differs from the fixed
+corpora (`anthropic-skills`, `vercel-agent-skills`, `awesome-copilot`,
+`library-skills`): Forge reads dependency manifests, detects the agent SDKs in
+use and emits a repository-specific pre-coding SKILL.md from Trustabl's
+detection rules, making no model call and needing no API key.
+`server/forge.js` runs `trustabl forge` with a 120 s timeout and 16 MiB cap
+and returns a `RunResult` for every outcome; the plugin SKILL.md pins the
+analyzer version and verifies `checksums.txt` before caching it under
+`~/.trustabl/cli/`. The checked-in `server.json` is still a registry
+placeholder (`0.0.0` and an all-zero `fileSha256`), recorded as a caveat
+rather than an install recipe. Read: API metadata, README, LICENSE,
+SECURITY.md, the generator SKILL.md, the `/forge` command, four server
+sources, two scripts, three manifests and CI.
+
+`uncut` (`delivery-workflows`, 102 stars, MIT) answers the context boundary
+from the opposite side of `headroom` (compression), `ctxray` and
+`context-inspector` (budgeting), `trajectory-ir` and `sessionflow`
+(recording), `kikimimi` (cost) and `prefix-cache-audit` (cache hits). It has
+no compaction, TUI, telemetry, plugins, background agents or automatic
+retries; one OpenAI-compatible loop sends the full conversation each call,
+never truncates file content or combined command output, and exits 3 with zero
+partial stdout when the provider cuts a response. `bench/proof.py` checks six
+deterministic transport scenarios against the real binary (a 442,400-byte
+file, 213,018 bytes of output, an exact replacement, truncation, step limit
+and invalid UTF-8); `BENCHMARKS.md` publishes raw startup/footprint JSON and
+explicitly refuses to present these as model-quality or coding-speed results.
+Read: API metadata, README, LICENSE, CHANGELOG.md, CONTRIBUTING.md,
+BENCHMARKS.md, the CLI entry point, four harness sources, the bench README,
+the proof driver and its recorded result, and CI.
+
+Excluded under the existing rules: `AraneaDev/Nemesis-MCP` (README declares it
+retired on 2026-11-28 and the repository archived, with work moved to
+`AraneaDev/knossos`, which is itself too new and thin); `AbysmalBiscuit/mcpls`
+(badges, CI and docs.rs point at `bug-ops/mcpls`, already catalogued as
+`mcpls`, so it is a hidden duplicate); `ScottAlbertine/JuneBug` and other
+repositories with no SPDX licence or `NOASSERTION`; `debugmcp/mcp-debugger`
+and `microsoft/DebugMCP` (a second general multi-language DAP step debugger
+duplicates `mcp-ade`); `Shark00O/safe-migrate` (one initial commit and a
+migration-skill scenario covered by `database-migrations` and
+`backendskills`); `martincjespersen/pytestmut` (single-star, stale
+mutation-testing candidate); broad first-party vendor skill packs for one
+product or database (`mongodb/agent-skills`, `ClickHouse/agent-skills`,
+`elastic/agent-skills`, `webflow/webflow-skills`, `TanStack/cli`) as
+product-specific documentation bundles outside the Python/Web toolchain lane;
+large multi-topic skill dumps under the existing large-collection rule; and
+platform-specific, out-of-scope or already-covered MCP servers (`nestjs/mcp`,
+`camiloazula/coco-mcp`, `pktq/lasik`, `trustabl/agent-dashboard`,
+`amralhorimy/fastapi-pro-skills`).
+
+All five additions are reference-only, so the 52 installable/configurable
+integrations, the 18 `kind: lsp` entries, the profiles and the source pins are
+unchanged. No upstream package, binary, application, server, language server
+or MCP server was installed, configured or run, so `docs/LSP.md` is untouched
+and no MCP smoke result is recorded for this date. The review began 2026-11-29
+at 23:31 CST and the write and merge completed just after midnight; following
+the 2026-11-27 precedent the branch is `feat/catalog-daily-20261130` while
+`checked_at`, `reviewed_at` and every document date are 2026-11-29, the date
+the review began.
