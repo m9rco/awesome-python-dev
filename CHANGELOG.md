@@ -862,3 +862,51 @@ Catalogue additions from the 2026-11-29 candidate review.
   the branch is `feat/catalog-daily-20261130` while `checked_at`,
   `reviewed_at` and every document date are 2026-11-29, the date the review
   began.
+Catalogue additions from the 2026-11-30 candidate review.
+
+- Five reference-only entries, recorded from repository metadata, upstream
+  documentation, file trees and licence files only: `wakeshift`
+  (`mcp-ecosystem`, a self-hostable MCP Events / SEP-3415 server that wakes
+  subscribed coding-agent conversations through per-client bridges, 6 stars,
+  Apache-2.0), `skillcourier` (`skill-ecosystem`, import SEP-2640 Skills over
+  MCP into Claude Code or Codex with per-file SHA-256 verification, origin
+  labels and a lockfile revoked on any server-side byte change, 0 stars, MIT),
+  `upgrade-radar` (`python-toolchain`, report the exact lines that break on a
+  Python dependency bump by diffing two versions' public APIs with `ast`
+  without importing or running either package, 0 stars, MIT), `cache-maxxing`
+  (`delivery-workflows`, a live prompt-cache expiry countdown and predicted
+  next-message cost before Send, plus a handoff command, 98 stars, MIT) and
+  `tsgo-bridge` (`mcp-ecosystem`, the TypeScript 7 native language server as a
+  Claude Code LSP plugin and Codex MCP tools plus a skill, with idle-stop and
+  per-worktree working-set release, 0 stars, MIT).
+
+- Catalog grows from 201 to 206 entries: 52 installable/configurable
+  integrations and 154 reference-only tools. The installable counts, the 18
+  LSP entries, the profiles, the source pins, every install recipe and every
+  release asset are unchanged; no adapter, website template or runtime script
+  was modified. `docs/CATALOG.md`, `docs/RESEARCH.md`, `CHANGELOG.md` and both
+  READMEs were updated in the same change.
+
+- Stars, push timestamps, SPDX licences, archive flags, creation dates and
+  default branches come from `gh api repos/<owner>/<repo>`, refreshed before
+  the write and again before the commit; the search API's `stargazers_count`
+  again returned extreme distortions (11,949 / 5,061 / 2,714 values for
+  unrelated or already-covered repositories) and was used only as a discovery
+  signal, every admitted candidate being re-queried singly. All 77 GitHub blob
+  links in the five evidence lists were checked against each repository's
+  recursive git tree and re-checked against the `/contents` endpoint with
+  `?ref=main` in the URL query string; all five default branches are `main`.
+  Two first-party leads were rejected rather than guessed: the Microsoft Agent
+  Framework builder skills described in a November devblog could not be
+  resolved to a live `microsoft/agent-framework` repository (404), and
+  `microsoft/agent-framework-go` is the framework itself. Candidates with no
+  SPDX licence, `NOASSERTION`, a stale last push, a duplicate upstream or an
+  already-covered lane were excluded under the existing rules.
+
+- No upstream package, binary, application, server, language server or MCP
+  server was installed, configured or run, so no MCP smoke result is recorded
+  for this date and `docs/LSP.md` is untouched; the count of `kind: lsp`
+  entries remains 18. The review did not cross midnight CST: the branch is
+  `feat/catalog-daily-20261130` and `checked_at`, `reviewed_at` and every
+  document date are 2026-11-30. This branch name repeats the 2026-11-29
+  cross-midnight review's branch, already deleted after its merge.
