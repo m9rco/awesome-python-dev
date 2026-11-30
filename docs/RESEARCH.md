@@ -1742,3 +1742,165 @@ at 23:31 CST and the write and merge completed just after midnight; following
 the 2026-11-27 precedent the branch is `feat/catalog-daily-20261130` while
 `checked_at`, `reviewed_at` and every document date are 2026-11-29, the date
 the review began.
+
+### 2026-11-30 candidate review
+
+Five repositories were added as reference-only entries from four batches of
+`gh api -X GET search/repositories` queries over recent push dates, topics and
+keywords (coding-agent skills and rule packs, MCP servers and gateways,
+dedicated Python debuggers and DAP adapters, LSP bridges, Python
+pytest/packaging/type-checking/coverage/version-migration tooling, SEP-2640
+Skills over MCP, MCP Events and contract diffing, skill provenance and supply
+chain, agent cost attribution and official Agent Skills corpora) plus three web
+searches for November 2026 official agent-tooling releases. As in previous
+passes, `gh search repos` parsed `created:` and `pushed:` qualifiers
+unreliably and the plain `gh api` search endpoint was used; `in:name,description`
+with `created:` and `pushed:` qualifiers gave the best yield, while long
+multi-word queries returned little. The web channel surfaced the SEP-2640
+Skills extension (merged into GitHub MCP Server 2.2.0 on 2026-11-16) and the
+MCP Events specification, which anchored two of the five additions, but its
+first-party leads were mostly already catalogued (`anthropics/skills`,
+`tiangolo/library-skills`, `GoogleChrome/modern-web-guidance`,
+`google-labs-code/stitch-skills`) or unverifiable: the Microsoft Agent
+Framework builder skills blog post names `microsoft/agent-framework`, which
+returns 404 from the repository API, so no entry was created from it.
+
+Stars, push timestamps, SPDX licence identifiers, archive flags, creation
+dates, default branches and head commits come from `gh api
+repos/<owner>/<repo>` and `repos/<owner>/<repo>/commits/<branch>` for each
+admitted repository, refreshed before the write and again before the commit.
+The search API's `stargazers_count` was used only as a discovery signal: this
+pass it produced 11,949, 5,061, 4,022, 2,714, 2,006 and 1,497 star values for
+repositories that were either unrelated to the remit, trivially small, or
+already covered, and every admitted candidate was re-queried singly. Every
+GitHub blob URL recorded in `evidence` was validated against the repository's
+recursive git tree on its default branch and re-checked against the
+`/contents` endpoint with an explicit `?ref=main` in the URL query string:
+77 blob links, all present (18 wakeshift, 16 skillcourier, 8 upgrade-radar,
+17 cache-maxxing, 18 tsgo-bridge). All five default branches are `main`.
+Three transient outlier values and one 0-star, single-day-old candidate were
+re-checked; no retry was needed for the `/contents` sweep.
+
+`wakeshift` (`mcp-ecosystem`, 6 stars, Apache-2.0) fills the server-initiated
+direction that no existing MCP entry occupies. `mcp-attest` checks
+authorization, `mcpspan` analyzes production traffic, `mcp-spy` records and
+replays calls, `mcp-assert` and `mcp-doctor` validate contracts and configs,
+and `symbolhop`, `prod-code`, `nreki`, `techne` and `mcp-ade` all expose
+language-server capabilities on request. Wakeshift implements MCP Events
+(SEP-3415): an app declares an event with `defineEvent`, subscribes inside an
+MCP tool and emits from its backend, and the server delivers each occurrence
+by webhook, poll, `events/stream` or through a bridge for Claude Code, Codex,
+Cursor, GitHub Copilot CLI, opencode, pi and Antigravity CLI, which cannot
+subscribe natively yet. `docs/mcp-events.md`, `docs/harnesses.md`,
+`docs/self-hosting.md` and `docs/codebase.md` document the contract, the
+bridges and self-hosting; `internal/appapi/emit.go` and
+`internal/agenthooks/deliver.go` are the emit and delivery paths. Read: API
+metadata, README, LICENSE, NOTICE, CONTRIBUTING.md, SECURITY.md, AGENTS.md,
+four design/hosting documents, three Go sources, two CLI entry points, the
+Makefile, the Dockerfile and CI.
+
+`skillcourier` (`skill-ecosystem`, 0 stars, MIT) consumes the new server-side
+Skills over MCP channel. `signet` signs skill supply chains at publish time,
+`skillcrew` is a team-level Git registry, `library-skills` installs
+version-matched skills from installed Python packages, and
+`reliability-skills` forges a SKILL.md from dependency manifests. SEP-2640
+went Final on 2026-09-13 and Hugging Face, Cloudflare, Salesforce, n8n,
+Glean, Outline and Ansible now serve skills over MCP, while Claude Code,
+Codex, Cursor and VS Code do not consume them yet. `ls` lists a server's
+manifest with file counts and script warnings; `add` verifies every file's
+digest and byte size before writing, labels each skill with its origin and
+pins the approval in a lockfile revoked on any single-byte change.
+`src/skillcourier/spec.py` enforces the host-side safety rules, `mcp.py`
+speaks the extension, `oauth.py` handles protected servers and `store.py`
+holds the lockfile. Read: API metadata, README, LICENSE, CHANGELOG.md,
+pyproject.toml, seven implementation modules including spec, MCP, OAuth and
+store, four test modules, CI and an example SKILL.md.
+
+`upgrade-radar` (`python-toolchain`, 0 stars, MIT) closes the last mile of a
+dependency bump. `python-upgrade-runner` phases a Python interpreter version
+bump with 161 standard-library removal rules, `depquiet` verifies why
+Dependabot cannot upgrade, `wheelgap` inspects packaging metadata,
+`stalemap` diffs dependency APIs against a model's training cutoff and
+`pkgtruth` checks for hallucinated package names. upgrade-radar reads two
+wheels, sdists or source trees with the standard-library `ast` module,
+imports and runs nothing, and maps each removed module, changed signature and
+keyword-only change onto the repository's own call sites, distinguishing a
+keyword that still binds from a positional argument that now lands in
+another parameter and flagging `*args`/`**kwargs` for manual review. It ships
+as `SKILL.md` for four agents or as a plain CLI; `tests/test_upgrade_radar.py`
+asserts every line of the README's worked example using `packaging` 21.x to
+22.0. Read: API metadata, README, LICENSE, SKILL.md, the analyzer, its test,
+the report-format reference, the demo app and .gitignore.
+
+`cache-maxxing` (`delivery-workflows`, 98 stars, MIT) is the pre-send,
+in-loop cost surface. `prefix-cache-audit` attributes cache misses and prices
+counterfactual replays after the fact, `kikimimi` measures the context tax,
+`context-inspector` splits a runtime context window into six token-budget
+classes, and `uncut` removes compaction from the harness altogether. This
+Claude Code plugin puts a bar above the chat box with the warm-cache
+countdown and the next message's cost as dollars from a bundled `prices.json`
+or as a quota multiplier, and `/cmaxx-handoff` summarizes a long conversation
+into a fresh chat. `hooks/logic.ts` computes the state from numbers Claude
+Code already tracks, with no network calls. Read: API metadata, README,
+LICENSE, CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, prices.json, five hook
+sources, three tests, the price-table script, the plugin manifest and CI.
+
+`tsgo-bridge` (`mcp-ecosystem`, 0 stars, MIT) is the first real LSP bridge
+added in this lane after fourteen passes without a qualifying one. The
+existing bridges are server-agnostic: `serena` and `lsp-mcp-server` are
+installable recipes, `agent-lsp`, `mcpls` and `lspyx` are reference-only, and
+`symbolhop`, `prod-code`, `nreki` and `techne` expose bounded LSP navigation
+over MCP. tsgo-bridge targets one next-generation language server and is
+simultaneously a Claude Code LSP plugin and a Codex MCP server plus skill from
+a single `setup` command: five tools (`ts_diagnostics`, `ts_definition`,
+`ts_references`, `ts_hover`, `ts_symbols`), type errors after each edit, and
+navigation by meaning. `docs/tsgo-lsp-plugin-design.md` and
+`docs/tsgo-bridge-design.md` document the two paths, `src/lsp-proxy.mjs` and
+`src/mcp-server.mjs` implement them, `src/tsgo-manager.mjs` stops tsgo after
+ten idle minutes, and `src/workspace.mjs` closes files of untouched
+worktrees. The README labels its memory and latency numbers as one-machine
+Windows observations and uses a private TypeScript 7 copy so project builds
+are untouched. Following the `nreki`/`techne`/`prod-code` precedent this is
+`mcp-ecosystem` rather than `lsp-bridge`, keeping the 18 `kind: lsp` entries
+accurate. Read: API metadata, README (English and Traditional Chinese),
+LICENSE, two design documents, the handoff and code-review notes, five core
+sources, the CLI entry point, the Codex skill, three test modules and CI.
+
+Excluded in this pass: the whole SEP-2640 importer/linter family beyond the
+one selected entry (`LeeGyeongPil/mcp-skillpin`, `seedfunded/sep2640`,
+`mehul82099/skills-dir-mcp`, `stevenke1981/fastmcp-skills-example`,
+`curtismu7/mcp-skills-LAB`, `exowatt-oss/phi-hub`) as the same lane; MCP
+contract-diff and registry-drift tools (`sonoflin/agentcaliper-action`,
+`linmoxi33/mcp-contract-diff`, `maomao-1937/mcp-tool-surface-diff`,
+`jlov7/tool-contract-drift`, `shahvatsalofficial/protocolsutra`) under the
+2026-11-22 rule against `mcp-assert`/`mcp-attest`; AGENTS.md/CLAUDE.md
+scaffolds and linters (`shifulegend/claude-ready`,
+`shadow-lo/agent-md-audit`, `gostak-dd/second-look-code-review`) under the
+saturated rule-file lane against `rulebook`/`woolly`/`codex-config-doctor`;
+generic security scanners and skill dumps (`erkamyaman/safe-anything`,
+`saizul/python-dev-skills`, `jyjyxt/awesome-agent-extensions`) under the
+existing saturation rules; token-budget dashboards and cost-attribution tools
+(`My16210/agentcost`, `defrox/agentic-finops-otel-gateway`,
+`viewtools-app/symapper`, `timchosen/token-diet`) against
+`prefix-cache-audit`/`kikimimi`/`context-inspector`/`codebase-map`; and
+already-covered or out-of-scope LSP bridges (`bug-ops/mcpls`,
+`ProfessioneIT/lsp-mcp-server`, `blackwell-systems/agent-lsp`,
+`crepererum-oss/common-sense-coder`, `tyroneross/RossLabs-LSP`,
+`qompassai/theodolite`, `AbysmalBiscuit/mcpls`, `sglwsjxh/lsp2mcp`).
+Dedicated Python debuggers remain a gap: `ScottAlbertine/JuneBug`,
+`Algiras/debugium` and `spkc83/pycode-mcp-server` either have no SPDX
+licence or last pushes in March and August 2026, and `smadi0x86/mdb-mcp`
+targets native GDB/LLDB rather than Python. Official first-party candidates
+were not admitted this pass for the reasons above. Repositories with no
+licence, `NOASSERTION`, empty or 300 MB-plus trees (`backbencher-hq/backbencher-brain`),
+or self-reported unpublished research status were also skipped.
+
+All five additions are reference-only, so the 52 installable/configurable
+integrations, the 18 `kind: lsp` entries, the profiles and the source pins are
+unchanged. No upstream package, binary, application, server, language server
+or MCP server was installed, configured or run, so `docs/LSP.md` is untouched
+and no MCP smoke result is recorded for this date. The review did not cross
+midnight CST: the branch is `feat/catalog-daily-20261130` and `checked_at`,
+`reviewed_at` and every document date are 2026-11-30; the branch name repeats
+the 2026-11-29 cross-midnight review's branch, already deleted after its
+merge.
