@@ -1,7 +1,13 @@
 name: CI
 
 on:
+  # A feature-branch push used to race the PR opened from the same commit,
+  # running this 11-job matrix twice. Three macOS jobs per run queued behind
+  # each other and were cancelled when the account's macOS concurrency limit
+  # was hit, which failed otherwise-green runs. PRs still validate the branch;
+  # a push to main validates the merged result.
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
