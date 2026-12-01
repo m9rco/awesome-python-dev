@@ -1904,3 +1904,105 @@ midnight CST: the branch is `feat/catalog-daily-20261130` and `checked_at`,
 `reviewed_at` and every document date are 2026-11-30; the branch name repeats
 the 2026-11-29 cross-midnight review's branch, already deleted after its
 merge.
+
+### 2026-12-01 candidate review
+
+Searched the web and the GitHub search API for activity in the two weeks to
+2026-12-01. WebSearch found the MCP second-anniversary release of 2026-11-24
+("Skills over MCP" public beta, Tasks and Elicitation GA, Tool Search and Code
+Mode, documented by The New Stack, VentureBeat and daily.dev) and AWS's 1
+December re:Invent "Agent Toolkit for AWS" announcement. Those led to four
+batches of `gh api -X GET search/repositories` queries for `skills over MCP`,
+`MCP tasks elicitation`, `code mode`, `tool search`, Python debuggers, LSP
+bridges, rule quality, supply chain and first-party `org:aws` repositories.
+The catalog had zero entries for Code Mode, Tool Search or the Tasks/Elicitation
+reference-implementation lane, so this pass fills that gap. Search API
+`stargazers_count` was again used only for discovery; every admitted candidate
+was re-queried singly with `gh api repos/<owner>/<repo>` for stars, `pushed_at`,
+SPDX licence, creation date and default branch, once before the write and once
+before the commit.
+
+Admitted (all reference-only, `install: null`):
+
+- `apify/mcpc` — 1,124 stars, Apache-2.0, created 2025-12-09, last pushed
+  2026-12-01T10:41:21Z, `main`, 286 blobs. A universal MCP CLI client from
+  Apify that maps tools, resources, prompts, completions, tasks and skills to
+  shell commands so one `Bash()` call reaches the whole protocol. 15 evidence
+  blobs: README, LICENSE, AGENTS.md, CHANGELOG, CONTRIBUTING, `skills/mcpc/SKILL.md`,
+  four `src/cli/commands` modules, `src/bridge/proxy-server.ts`, two docs, the
+  conformance workflow and package.json. Category `build-mcp`.
+- `yeeyon/toolscript-mcp` — 3 stars, MIT, created 2026-11-12, last pushed
+  2026-12-01T15:20:44Z, `main`, 354 blobs. The catalog's first Code Mode entry:
+  `search_tools` and `run_code`, one sandboxed JavaScript program, ordered
+  allow/deny/ask policy, an explicit protocol rollback and hint notes served as
+  MCP Skills. 17 evidence blobs including `docs/protocol.md`, `docs/skills.md`,
+  `docs/sandbox.md`, an SDK-v2 ADR, three `src/core` modules, `bench/CODEX.md`
+  and the test workflow. Category `mcp-ecosystem`.
+- `akmalkhaniub/mcp-studio-tasks` — 0 stars, MIT, created 2026-11-19, last
+  pushed 2026-11-20T16:21:58Z, `main`, 27 blobs. A Python 3.11 reference
+  workbench for the 2026-07-28 stateless spec with durable Tasks v2, form and
+  URL elicitation, HMAC opaque state, six content types and seven test modules.
+  17 evidence blobs: README, LICENSE, SPECIFICATION, pyproject, two docs, six
+  `src/mcp_studio_tasks` modules, three tests and CI. Category `build-mcp`.
+- `Breaktroughf1/lockward` — 7 stars, Apache-2.0, created 2026-11-23, last
+  pushed 2026-11-30T11:48:46Z, `main`, 263 blobs. One lockfile plus policy
+  pinning skills, MCP servers, hooks, rules and settings for six agents, with
+  offline `verify`/`approve` change control and no LLM in the decision path.
+  18 evidence blobs including `docs/WHAT_IT_CATCHES.md`, `docs/THREAT_MODEL.md`,
+  two ADRs, two Go internals and CI. Category `security-tooling`.
+- `aws/agent-toolkit-for-aws` — 3,689 stars, Apache-2.0, GA, created
+  2026-04-23, last pushed 2026-12-01T15:41:59Z, `main`, 5,175 blobs. AWS's own
+  MCP servers, 232 `SKILL.md` files and seven plugins across Claude Code,
+  Codex, Cursor and Devin marketplaces; `aws-core` covers CDK/CloudFormation,
+  serverless Python (a `powertools-handler.py` asset), databases, observability
+  and the boto3/JS SDKs. 15 evidence blobs: README, LICENSE, CONTRIBUTING,
+  SUPPORT, three marketplace manifests, two `aws-core` plugin files plus a
+  serverless skill, two plugin READMEs, an agent-build skill and the
+  skill-frontmatter workflow. Category `framework-best-practices`, following
+  the `modern-web-guidance` first-party precedent.
+
+Rejected after the same checks. Code Mode gateway clones (`Soflutionltd/McpHub`,
+`Aliothmoon/mcplex`, `exo273/any-mcp-codemode`, `yolonir/pi-codemcp`,
+`monaccode/astromesh-codemode`, `jrep41/mcp-code-mode`, `OttoOps/t3-codemode`,
+`New1Direction/dogu`, `zekariasasaminew/copilot-codemode`, `wotjr1649/local-codemode`,
+`chemscobra/godot-code-mode`) are the same lane as toolscript-mcp, so only one
+was admitted. Skills-over-MCP publishers and demos (`stevenke1981/skills-over-mcp`,
+`stevenke1981/skills-over-mcp-ts-server`, `pessini/skills-mcp`,
+`Mahgal/mcp-skill-pack`, `bestagentkits/agentkit-mcp`, `jr2804/sdo-skills-mcp`,
+`nat-build-with-oracle/static-skills-mcp`, `tayier-ai/snorbik-tool-search-codemode-mcp`,
+`az9713/skills-over-mcp-demo`, `inematds/mcp2-na-pratica`,
+`hopperlabs-ai-opensource/hopper-mcp-skills-demo`) are thin 6-93 KB examples of
+the `skillcourier` lane, and several have no SPDX licence. A Tasks/elicitation
+benchmark (`yeyo11/mcp-code-mode-bench`) is measurement only, not a toolkit.
+Skill/rule dumps and scanners (`GDriem/clean-code-ai-toolkit`,
+`ViviBeri/webcraft-pro`, `uveshm003/ai-dev-toolkit`, `futuretea/tea-stack`,
+`sacru2red/arcus-stack`, `saizul/python-dev-skills`, `saizul/testing-qa-skills`,
+`Anas912847/skillcheck`, `li123shengsheng-cyber/skill-guard`,
+`spellwarden-ai/agent-plugin`, `voxmortem/agent-security-vet`,
+`bsommers/security-skills`, `saizul/security-audit-skills`) repeat
+`python-dev-skills`, `skillspector`, `skillcourier` or `agentcheck`.
+Domain-specific or vendor-locked kits (`NVIDIA/GeoNeMo`, `viniciuskloppel/aeo-toolkit`,
+`voyager67/LinkedIn-Skills-360`, `AatroxChen77/szu-bitahub`,
+`Lieubk/automotive-safety-security-assurance-kit`, `Digitanomics/saas-defaults`,
+`dikaofcx/kill-ai-slop`, `Bes-js/Buttonkite`) fall outside the Python/Web
+toolkit remit. `ansh44233/forge` and `Bf190t/app-security-review` are
+`NOASSERTION`; `Sandy4321/MCP_article` is `NOASSERTION` and its debugger
+breakpoint bridge is a single article. The dedicated-Python-debugger gap is
+still open after 16 passes: no licensed candidate with a recent push appeared
+in `debugger MCP debugpy`, `python debugpy MCP breakpoint` or
+`breakpoint python` queries.
+
+Verification: 82/82 evidence blobs exist in each repository's recursive
+`git/trees/main?recursive=1` tree and were re-checked concurrently against
+`/contents/<path>?ref=main` (the `.type` is `file`); all five default branches
+are `main`. Catalog JSON parses, `load_catalog()` loads it, and the website
+build and check pass. All five additions are reference-only, so the 52
+installable/configurable integrations, the 18 `kind: lsp` entries, the profiles
+and the source pins are unchanged. No upstream package, binary, application,
+server, language server or MCP server was installed, configured or run, so
+`docs/LSP.md` is untouched and no MCP smoke result is recorded for this date.
+The review started 2026-12-01 23:30 CST and the commit crossed midnight
+(2026-12-02 00:03 CST, UTC still 2026-12-01), so the branch is
+`feat/catalog-daily-20261202` from `date +%Y%m%d` while `checked_at`,
+`reviewed_at` and every document date are 2026-12-01, following the earlier
+cross-midnight reviews' convention.

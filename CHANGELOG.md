@@ -910,3 +910,55 @@ Catalogue additions from the 2026-11-30 candidate review.
   `feat/catalog-daily-20261130` and `checked_at`, `reviewed_at` and every
   document date are 2026-11-30. This branch name repeats the 2026-11-29
   cross-midnight review's branch, already deleted after its merge.
+
+Catalogue additions from the 2026-12-01 candidate review.
+
+- Five reference-only entries, recorded from repository metadata, upstream
+  documentation, file trees and licence files only. The pass follows the MCP
+  two-year-anniversary releases of 2026-11-24 (Skills over MCP beta, Tasks and
+  Elicitation GA, Code Mode and Tool Search), a lane the catalog did not cover:
+  `mcpc` (`build-mcp`, Apify's universal MCP CLI client that maps tools,
+  resources, prompts, completions, tasks and skills to shell commands with
+  progressive tool discovery, JSON code mode and credential-isolating proxy
+  sessions, 1,124 stars, Apache-2.0), `toolscript-mcp` (`mcp-ecosystem`, a
+  standalone Code Mode MCP server exposing only `search_tools` and `run_code`
+  with a sandboxed JavaScript program, ordered allow/deny/ask policy and
+  Skills over MCP hints, 3 stars, MIT), `mcp-studio-tasks` (`build-mcp`, a
+  runnable Python reference workbench for the 2026-07-28 stateless MCP spec's
+  durable Tasks v2, multi-round-trip elicitation, completions, opaque HMAC
+  handles and six content types, 0 stars, MIT), `lockward` (`security-tooling`,
+  a lockfile and policy gate pinning every skill, MCP server, hook, rules file
+  and security setting across six coding agents and failing CI on any drift,
+  7 stars, Apache-2.0) and `aws-agent-toolkit` (`framework-best-practices`,
+  AWS's official GA toolkit of seven plugins, 232 Agent Skills and MCP servers
+  for Claude Code, Codex, Cursor and Devin, 3,689 stars, Apache-2.0).
+
+- Catalog grows from 206 to 211 entries: 52 installable/configurable
+  integrations and 159 reference-only tools. The installable counts, the 18
+  LSP entries, the profiles, the source pins, every install recipe and every
+  release asset are unchanged; no adapter, website template or runtime script
+  was modified. `docs/CATALOG.md`, `docs/RESEARCH.md`, `CHANGELOG.md` and both
+  READMEs were updated in the same change.
+
+- Stars, push timestamps, SPDX licences, archive flags, creation dates and
+  default branches come from `gh api repos/<owner>/<repo>`, refreshed before
+  the write and again before the commit; the search API's `stargazers_count`
+  was used only as a discovery signal and every admitted candidate was
+  re-queried singly (the AWS toolkit's `pushed_at` moved from 15:41:21Z to
+  15:41:59Z between the two checks). All 82 GitHub blob links in the five
+  evidence lists were checked against each repository's recursive git tree and
+  re-checked concurrently against the `/contents` endpoint with `?ref=main` in
+  the URL query string; all five default branches are `main`. WebSearch located
+  the new spec lane (Skills over MCP, Tasks, Elicitation, Code Mode, Tool
+  Search) and the first-party AWS toolkit; candidates with no SPDX licence,
+  `NOASSERTION`, an empty tree, a duplicate upstream or an already-covered lane
+  were excluded under the existing rules.
+
+- No upstream package, binary, application, server, language server or MCP
+  server was installed, configured or run, so no MCP smoke result is recorded
+  for this date and `docs/LSP.md` is untouched; the count of `kind: lsp`
+  entries remains 18. The review started 2026-12-01 23:30 CST and the commit
+  crossed midnight (2026-12-02 00:03 CST, UTC still 2026-12-01), so the branch
+  is `feat/catalog-daily-20261202` from `date +%Y%m%d` while `checked_at`,
+  `reviewed_at` and every document date are 2026-12-01, following the earlier
+  cross-midnight reviews' convention.
