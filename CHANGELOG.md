@@ -962,3 +962,50 @@ Catalogue additions from the 2026-12-01 candidate review.
   is `feat/catalog-daily-20261202` from `date +%Y%m%d` while `checked_at`,
   `reviewed_at` and every document date are 2026-12-01, following the earlier
   cross-midnight reviews' convention.
+
+
+Catalogue additions from the 2026-12-02 candidate review.
+
+- Five reference-only entries, recorded from repository metadata, upstream
+  documentation, file trees and licence files only. The pass targeted the
+  lanes left open by the 2026-12-01 spec review: `ratchet`
+  (`engineering-rules`, compiles CLAUDE.md, AGENTS.md and SKILL.md guardrails
+  into deterministic lint rules and native agent hooks, 364 stars, MIT),
+  `handoff-check` (`delivery-workflows`, verifies handoff constraint IDs
+  against a reviewed manifest before a coding agent resumes, 69 stars, MIT),
+  `hookbench` (`build-mcp`, an offline MCP Events/SEP-3415 conformance bench
+  with 35 rules and a GitHub Action, 0 stars, MIT), `deslop-please`
+  (`python-toolchain`, a tree-sitter linter for shallow modules and tangled
+  interfaces in Python and four other languages, 1,637 stars, MIT), and
+  `skill-distill` (`skill-ecosystem`, distils a successful Claude Code or
+  Codex session into a skill an open-weight student can reproduce, 1,128
+  stars, MIT).
+
+- Catalog grows from 211 to 216 entries: 52 installable/configurable
+  integrations and 164 reference-only tools. The installable counts, the 18
+  LSP entries, the profiles, the source pins, every install recipe and every
+  release asset are unchanged; no adapter, website template or runtime script
+  was modified. `docs/CATALOG.md`, `docs/RESEARCH.md`, `CHANGELOG.md` and both
+  READMEs were updated in the same change.
+
+- Stars, push timestamps, SPDX licences, archive flags, creation dates and
+  default branches come from `gh api repos/<owner>/<repo>`, refreshed before
+  the write and again before the commit; the search API's `stargazers_count`
+  was used only as a discovery signal (ratchet moved from 363 to 364 and
+  deslop-please from 1,636 to 1,637 between checks). All 68 GitHub blob links
+  in the five evidence lists were checked against each repository's recursive
+  git tree and re-checked concurrently against the `/contents` endpoint with
+  the branch in the `?ref=` query string; four default branches are `main` and
+  hookbench is `master`. WebSearch located the MCP Events/SEP-3415 lane,
+  Skills over MCP and first-party Agent Skills corpora; candidates with no SPDX
+  licence, `NOASSERTION`, an unmaintained tree, a duplicate upstream or a
+  scenario already covered by `mcp-ade` were excluded under the existing rules.
+
+- No upstream package, binary, application, server, language server or MCP
+  server was installed, configured or run, so no MCP smoke result is recorded
+  for this date and `docs/LSP.md` is untouched; the count of `kind: lsp`
+  entries remains 18. The review started 2026-12-02 23:30 CST and the commit
+  crossed midnight (2026-12-03, UTC still 2026-12-02), so the branch is
+  `feat/catalog-daily-20261203` from `date +%Y%m%d` while `checked_at`,
+  `reviewed_at` and every document date are 2026-12-02, following the earlier
+  cross-midnight reviews' convention.
