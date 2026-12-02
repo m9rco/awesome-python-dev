@@ -2006,3 +2006,114 @@ The review started 2026-12-01 23:30 CST and the commit crossed midnight
 `feat/catalog-daily-20261202` from `date +%Y%m%d` while `checked_at`,
 `reviewed_at` and every document date are 2026-12-01, following the earlier
 cross-midnight reviews' convention.
+
+
+### 2026-12-02 candidate review
+
+Searched the web and the GitHub search API for activity in the two weeks to
+2026-12-02. WebSearch surfaced the MCP Events extension (SEP-3415), Skills over
+MCP (SEP-2640), Tasks and Elicitation, Code Mode and Tool Search, DAP/debugpy
+debugger bridges and the new first-party Agent Skills repositories. Those led
+to five batches of `gh api -X GET search/repositories` queries over recent
+`created:` and `pushed:` dates, topics and keywords (coding-agent skills and
+rule packs, instruction-file guardrails and hooks, MCP Events conformance,
+Python test/packaging/type/debugging toolchains, LSP bridges, sloppy-code and
+architecture linters, skill distillation and supply chain). As in previous
+passes `gh search repos` parsed `created:`/`pushed:` qualifiers unreliably and
+the plain `gh api` search endpoint was used; `in:name,description` with date
+qualifiers gave the best yield and long multi-word queries returned little.
+The catalog had no entry that compiles prose guardrails into deterministic
+hooks, none that verifies a resumed agent's handoff constraints, no MCP Events
+conformance bench, no cross-language module-depth linter and no teacher/student
+skill distillation loop, so this pass fills those lanes. Search API
+`stargazers_count` was again used only for discovery; every admitted candidate
+was re-queried singly with `gh api repos/<owner>/<repo>` for stars, `pushed_at`,
+SPDX licence, creation date and default branch, once before the write and once
+before the commit.
+
+Admitted (all reference-only, `install: null`):
+
+- `itsthecsguy/ratchet` — 364 stars, MIT, created 2026-11-28, last pushed
+  2026-12-02T07:50:26Z, `main`, 133 blobs. "Typecheck your skills": a ~5 MB
+  offline Rust binary that lints CLAUDE.md, AGENTS.md and SKILL.md frontmatter,
+  dead globs, unchecked claims, stale paths and cross-file contradictions,
+  then compiles markdown `rule` blocks into deterministic rules enforced at
+  `PreToolUse`/`PostToolUse`/`Stop` hooks across nine coding-agent harnesses,
+  Git pre-commit and CI, with no LLM in the decision path. 14 evidence blobs:
+  README, LICENSE, CHANGELOG, CONTRIBUTING, Cargo.toml, the guide and skill
+  format docs, three Rust crates (`skill.rs`, `lint.rs`, `hook/src/lib.rs`),
+  the pre-commit hook definition, CI and an example checks file. Category
+  `engineering-rules`, next to the other portable-instruction tools.
+- `Larusajs/Handoff-Check` — 69 stars, MIT, created 2026-11-24, last pushed
+  2026-12-02T09:59:50Z, `main`, 147 blobs. A deterministic local CLI at
+  version 0.15.1 that compares the constraint IDs in a task handoff with a
+  reviewed, versioned manifest for the selected scope and clock, requires
+  content-aware verification, installs skills for Codex and Claude Code plus
+  managed AGENTS.md/CLAUDE.md blocks, and offers a pinned GitHub Actions
+  gate; no API keys, network calls or transcript access. 16 evidence blobs:
+  README, LICENSE, AGENTS.md, CONTRIBUTING, CHANGELOG, package.json, five docs
+  including two ADRs, the operator SKILL.md, CI and `src/check.ts`. Category
+  `delivery-workflows`.
+- `NHTanvir/hookbench` — 0 stars, MIT, created 2026-11-18, last pushed
+  2026-11-18T12:31:06Z, `master`, 123 blobs. An offline, zero-dependency MCP
+  Events (SEP-3415) test bench: a mock client subscribing in webhook, poll
+  and push modes, a live inspector for every delivered event, a reference
+  server, 35 conformance rules that fail a MUST requirement and a Marketplace
+  GitHub Action emitting Markdown and JSON reports. 15 evidence blobs: README,
+  LICENSE, CONTRIBUTING, action.yml, three docs, package.json, four
+  `src/check`/`src/client`/`src/server` modules, CI and a test. Category
+  `build-mcp`, beside `mcp-assert` and `mcp-studio-tasks`; the catalog's MCP
+  Events server (`wakeshift`) is the other half of this lane.
+- `deterministic-machines/deslop-please` — 1,637 stars, MIT, created
+  2026-11-22, last pushed 2026-11-30T17:25:07Z, `main`, 236 blobs. An
+  opinionated linter for "deep modules, narrow interfaces" implemented with
+  tree-sitter for Rust, TypeScript/JavaScript, Go and Python: `field-leak`,
+  `shallow-module`, `module-cycle` and `tangle` findings, SARIF output, an
+  allowlist and an AGENTS.md snippet that asks a coding agent to fix the
+  structure from first principles. 14 evidence blobs: README, LICENSE,
+  Cargo.toml, five Rust lint modules, the dedicated Python tree-sitter query,
+  SARIF formatting, a Python fixture, CI and the docs figure script. Category
+  `python-toolchain`.
+- `sybil-solutions/skill-distill` — 1,128 stars, MIT, created 2026-11-21, last
+  pushed 2026-11-21T03:48:01Z, `main`, 14 blobs. An operator skill for Claude
+  Code and Codex that distils one successful session into a skill an
+  open-weight student can follow: extract the session, start the student in
+  tmux on a clean copy with the original prompt, compare against the
+  reference, fix the first divergence, run three trials per version and
+  require user acceptance. 14 evidence blobs: README, LICENSE, the operator
+  SKILL.md, the adapters README and five harness adapters, three Python
+  scripts (`distill.py`, `extract_session.py`, `capture_web.py`) and the
+  student-skill template. Category `skill-ecosystem`.
+
+Rejected after the same checks. Platform-specific first-party skill corpora
+(`google/skills`, `openai/skills`, `microsoft/skills`, `cloudflare/skills`)
+are already represented by the first-party precedent or fall outside the
+Python/Web toolkit remit, as recorded in earlier passes; large multi-topic
+skill dumps (`garrytan/gstack`, `PenglinChina/footgun-guard`,
+`skillland-io/skills`, `DeadInternetStudios/100x-engineer-skill`) repeat the
+existing large-collection rule. The general multi-language DAP step debuggers
+(`microsoft/DebugMCP`, `debugmcp/mcp-debugger`) still duplicate `mcp-ade`,
+and the dedicated-Python-debugger gap remains open after this pass. Thin
+SEP-3415 event adapters and measurement-only benchmarks (`olaservo/mcp-mailbox`,
+`t128n/github-events-mcp`, `Adjureee/mcp-bench`, `seedfunded/sep2640`,
+`yeyo11/mcp-code-mode-bench`) are small demos or scoring harnesses rather
+than reusable toolkits. `ScottAlbertine/JuneBug` and several other hits have no
+SPDX licence or are `NOASSERTION`, and the remaining Code Mode gateway clones,
+vendor-locked kits and duplicate rule/skill dumps were excluded under the
+standing rules. Candidates already present in the catalog's 211 repositories
+were skipped by the exact repository and id comparison.
+
+Verification: 68/68 evidence blobs exist in each repository's recursive
+`git/trees/<branch>?recursive=1` tree and were re-checked concurrently against
+`/contents/<path>?ref=<branch>` (the `.type` is `file`); four default branches
+are `main` and hookbench is `master`. Catalog JSON parses, `load_catalog()`
+loads it, `ruff`, `pytest`, the website build and the website check pass. All
+five additions are reference-only, so the 52 installable/configurable
+integrations, the 18 `kind: lsp` entries, the profiles and the source pins
+are unchanged. No upstream package, binary, application, server, language
+server or MCP server was installed, configured or run, so `docs/LSP.md` is
+untouched and no MCP smoke result is recorded for this date. The review started
+2026-12-02 23:30 CST and the commit crossed midnight (2026-12-03 CST, UTC
+still 2026-12-02), so the branch is `feat/catalog-daily-20261203` from
+`date +%Y%m%d` while `checked_at`, `reviewed_at` and every document date are
+2026-12-02, following the earlier cross-midnight reviews' convention.
