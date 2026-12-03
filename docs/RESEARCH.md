@@ -2117,3 +2117,126 @@ untouched and no MCP smoke result is recorded for this date. The review started
 still 2026-12-02), so the branch is `feat/catalog-daily-20261203` from
 `date +%Y%m%d` while `checked_at`, `reviewed_at` and every document date are
 2026-12-02, following the earlier cross-midnight reviews' convention.
+
+### 2026-12-03 candidate review
+
+Searched the web and the GitHub search API for activity in the two weeks to
+2026-12-03. WebSearch surfaced Anthropic's MCP second-anniversary update
+(Skills over MCP in public beta, Tasks and Elicitation GA, File Uploads, Tool
+Search and MCP Apps), the December coding-agent changelogs (Claude Code
+2.1.335 connectors and `/claude-api harness-audit`, Codex CLI 0.173.0
+fail-closed hooks, a first-party `code-modernization` plugin) and AWS
+Greenlight. Those led to two batches of `gh api -X GET search/repositories`
+queries over `created:` and `pushed:` dates with `in:name,description`
+keywords: MCP Apps and `ui://` resources, Tool Search and schema-compression
+proxies, File Uploads and Skills/Tasks/Elicitation servers, Python debugger,
+coverage and packaging toolchains, rule-pack benchmarks, skill portability,
+MCP trace/observability and LSP bridges. As in earlier passes `gh search repos`
+parsed the date qualifiers unreliably, so the plain `gh api` search endpoint
+was used; 226 raw rows were deduplicated against the 216 existing
+repositories, then readmes and recursive trees were fetched for 16 shortlisted
+repositories. The catalog had no Tool Search proxy that keeps upstream
+schemas out of the prompt, no Python server kit for the four 2026 MCP
+extension surfaces, no local sequence-diagram debugger for agent/MCP
+traffic, no rendered-UI-text verifier and no empirical A/B benchmark for
+instruction-file rules, so this pass fills those five lanes.
+
+Admitted (all reference-only, `install: null`):
+
+- `thinkmodule/mcp-sieve` — 0 stars, MIT, created 2026-12-02, last pushed
+  2026-12-03T15:41:53Z, `main`, 34 blobs. A local STDIO multiplexing proxy
+  exposing just `search_tools`, `get_tool_schema` and `call_tool`: in-memory
+  multi-field BM25 over tool names, server names, parameter keys and
+  descriptions, lazy `inputSchema` loading (the bundled benchmark reports a
+  94.8% cut in tool-schema tokens), canonical SHA-256 lockfiles,
+  `notifications/tools/list_changed` rug-pull interception and a static
+  tool-poisoning guard. Zero-dependency Node 20, eight test modules. 14
+  evidence blobs: README, LICENSE, package.json, the indexer/proxy/jsonrpc/
+  upstream sources, the three `src/security/` modules, the benchmark and two
+  test files, and CI. Category `mcp-ecosystem`, next to the other local MCP
+  infrastructure.
+- `lsmman/mcp-extensions-kit` — 1 star, Apache-2.0, created 2026-12-01, last
+  pushed 2026-12-03T08:58:20Z, `main`, 88 blobs. A Python 3.11+/uv library
+  for one server publishing Skills (per-file size and SHA-256), Tasks
+  (crash-resumable LangGraph with per-user isolation), Elicitation
+  (single-use approvals) and File Uploads (separate URLs, tool runs only
+  after the declared size matches) together. Three worked examples, ten
+  design documents and a broad pytest suite; the README states v0.1 is not on
+  PyPI and has not been tested with real MCP clients. 16 evidence blobs
+  spanning README/LICENSE/AGENTS.md/pyproject.toml, two design docs, five
+  `src/mcp_extensions_kit/` modules, a demo server, an example SKILL.md, two
+  tests and CI. Category `build-mcp`.
+- `IntelligenceLattice/flowlog` — 0 stars, MIT, created 2026-11-23, last
+  pushed 2026-11-25T13:08:44Z, `main`, 48 blobs. A pure-Python library and
+  CLI (`flowlog-trace` v0.1.1) that draws a live browser sequence diagram of
+  requests/replies between Python processes, agents and MCP servers, with
+  source-line and payload inspection, an append-only trace file and a viewer
+  on the standard-library HTTP server. `ai-assistants/` ships Claude Code,
+  Codex and Copilot instrumentation prompts; `python -O` or
+  `strip_flowlog.py` removes the probes. 15 evidence blobs including README,
+  LICENSE, pyproject.toml, two docs, three agent prompt files, core/hooks/
+  viewer sources, the MCP demo host, its cleanup script and a test.
+  Category `python-toolchain`.
+- `gatalifeltd/catscan` — 2 stars, Apache-2.0, created 2026-11-26, last
+  pushed 2026-12-03T14:23:56Z, `main`, 933 blobs. Verifies the text a web
+  page or app actually rendered, not the accessibility tree, across 61
+  locales: truncated, overlapping, missing, untranslated and wrongly
+  formatted strings, using Apple Vision on the Neural Engine with Tesseract
+  or the agent's model as fallbacks. Ships `packages/mcp/`, a Playwright
+  adapter (including Canvas/WebGL), four `plugins/catscan/skills/` Agent
+  Skills, CI recipes and JUnit/GitHub/GitLab reports. 17 evidence blobs
+  across README, LICENSE, four docs, the MCP server and its test, the
+  Playwright attach source, two core checks, three SKILL.md files, the
+  plugin `.mcp.json`, an AGENTS.md snippet and the plugin marketplace.
+  Category `framework-best-practices` (the Web half of the remit).
+- `musbabaff/rulebench` — 1 star, MIT, created and last pushed 2026-12-02
+  (07:51:30Z), `main`, 30 blobs. A zero-LLM lint for CLAUDE.md, AGENTS.md,
+  GEMINI.md and SKILL.md (token bloat, contradictory rules, stale backticked
+  paths) plus an A/B runner that creates detached `git worktree` checkouts
+  for Control and Treatment, runs the configured agent CLI and verification
+  command and scores pass rate, tokens, latency and diff scope into
+  KEEP/PRUNE/DROP verdicts. Distributed as `npx`, a GitHub Action and a
+  Pages scorecard lab. 13 evidence blobs: README, LICENSE, package.json,
+  action.yml, its SKILL.md, five `src/` modules, a test, CHANGELOG and CI.
+  Category `engineering-rules`.
+
+Excluded: `pie527645-cloud/mcp-slim-proxy` is another BM25 lazy-search MCP
+proxy (same lane as mcp-sieve, 11 days older and smaller);
+`flipcyde101/commitbench` and `wondelai/ai-coding-harness-benchmarks` also
+A/B benchmark agents or AGENTS.md prompts (the latter is a 24-file report
+dataset that promotes its own CLI), so only rulebench was kept.
+`chengducloud/skillforge-mcp` and `Max-60Seconds/skillsmith` are skill
+registries or dumps already covered by `skillcourier`/`skills-cli`;
+`Trysac/sk023-skill-portability` (0 stars, created and pushed the same hour)
+and `sospinat/claude-to-chatgpt` (targets ChatGPT, outside the supported
+clients) were held back on maturity and scope. MCP App `ui://` entries
+(`Bileneret/context-tally`, `vgazioglu/antigravity-tasks-plugin`,
+`anchend/antigravity-archived-conversations`, `YONAGIE/antigravity-token-pulse`)
+are Antigravity-specific and overlap `context-inspector`, `cache-maxxing` and
+`prefix-cache-audit`. `crafthall/plugins` (agent-map health score),
+`cargopete/kitbag` (capture/apply agent configs), `atef01/themedna`
+(theme to rules), `rennanbastosc-source/doctor-deploy` (push/merge gate),
+`IntelligenceLattice`-style ripples and code graphs
+(`andreivasilache/ripple`), `monaccode/astromesh-codemode` (Code Mode family
+already excluded on 2026-12-01) and `saizul/python-dev-skills` were judged
+lane overlaps or premature. Dozens of
+`skills-modernize-your-legacy-code-with-github-copilot` teaching forks,
+NOASSERTION or unlicensed repositories and domain-specific MCP servers
+(ZimaOS, Ring, SEO, game assets, Android, hardware analyzers, radio) were
+discarded before shortlisting.
+
+Verification: search API `stargazers_count` was again used only for
+discovery and was wildly distorted several times; every admitted candidate
+was re-queried singly with `gh api repos/<owner>/<repo>` for stars,
+`pushed_at`, SPDX licence, creation date and default branch, once before the
+write and again before the commit. All 75 GitHub blob links in the five
+evidence lists were checked against each repository's recursive git tree and
+re-checked concurrently against `/contents/<path>?ref=main` (the `.type` is
+`file`); all five default branches are `main`. `mcp-sieve` was pushed again
+during the review (12:46Z to 15:41Z) and the final value is recorded;
+`catscan`'s repo-level `pushed_at` is about an hour later than its `main`
+head commit, consistent with a release/tag push, and is noted in the entry.
+The scan branch was `feat/catalog-daily-20261204`; `checked_at` and every document date are
+2026-12-03. Only the branch name from `date +%Y%m%d` is one day ahead
+(the commit crossed midnight to 2026-12-04 CST, UTC still 2026-12-03),
+following the earlier cross-midnight reviews' convention.
