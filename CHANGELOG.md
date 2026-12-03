@@ -1009,3 +1009,53 @@ Catalogue additions from the 2026-12-02 candidate review.
   `feat/catalog-daily-20261203` from `date +%Y%m%d` while `checked_at`,
   `reviewed_at` and every document date are 2026-12-02, following the earlier
   cross-midnight reviews' convention.
+
+Catalogue additions from the 2026-12-03 candidate review.
+
+- Five reference-only entries, recorded from repository metadata, upstream
+  documentation, file trees and licence files only. The pass filled five
+  lanes opened by the MCP second-anniversary update and the previous spec
+  review: `mcp-sieve` (`mcp-ecosystem`, a local BM25 Tool Search proxy that
+  exposes three meta-tools instead of hundreds of upstream schemas and pins
+  SHA-256 lockfiles against rug pulls, 0 stars, MIT),
+  `mcp-extensions-kit` (`build-mcp`, a Python library serving Skills, Tasks,
+  Elicitation and File Uploads from one MCP server with single-use approvals
+  and crash-resumable tasks, 1 star, Apache-2.0), `flowlog`
+  (`python-toolchain`, a pure-Python live sequence diagram of agent and MCP
+  traffic with source-line inspection and `python -O` probe removal, 0 stars,
+  MIT), `catscan` (`framework-best-practices`, verifies rendered UI text
+  across 61 locales over Playwright, MCP, CI and four Agent Skills, 2 stars,
+  Apache-2.0), and `rulebench` (`engineering-rules`, lints instruction files
+  and A/B tests a rule in isolated git worktrees with pass-rate and token
+  scorecards, 1 star, MIT).
+
+- Catalog grows from 216 to 221 entries: 52 installable/configurable
+  integrations and 169 reference-only tools. The installable counts, the 18
+  LSP entries, the profiles, the source pins, every install recipe and every
+  release asset are unchanged; no adapter, website template or runtime script
+  was modified. `docs/CATALOG.md`, `docs/RESEARCH.md`, `CHANGELOG.md` and both
+  READMEs were updated in the same change.
+
+- Stars, push timestamps, SPDX licences, creation dates and default branches
+  come from `gh api repos/<owner>/<repo>`, refreshed before the write and
+  again before the commit; the search API's `stargazers_count` was used only
+  as a discovery signal. All 75 GitHub blob links in the five evidence lists
+  were checked against each repository's recursive git tree and re-checked
+  concurrently against the `/contents` endpoint with the branch in the
+  `?ref=` query string; all five default branches are `main`. WebSearch
+  located the Tool Search / File Uploads / MCP Apps lanes and the December
+  coding-agent changelogs; candidates with no SPDX licence, `NOASSERTION`,
+  an unmaintained tree, a duplicate upstream or a scenario already covered
+  by `mcpc`, `toolscript-mcp`, `mcp-studio-tasks`, `skillcourier` or the
+  benchmark and context-budget entries were excluded under the existing
+  rules. The base was taken from `git pull --rebase origin main` (HEAD
+  `9b74a16`, PR #48, a 216-entry catalog) rather than a previous review's
+  note, as earlier passes require.
+
+- No upstream package, binary, application, server, language server or MCP
+  server was installed, configured or run, so no MCP smoke result is recorded
+  for this date and `docs/LSP.md` is untouched; the count of `kind: lsp`
+  entries remains 18. The review started 2026-12-03 23:30 CST; the scan
+  branch is `feat/catalog-daily-20261204` from `date +%Y%m%d`, while `checked_at`,
+  `reviewed_at` and every document date are 2026-12-03.
+  The commit crossed midnight (2026-12-04 00:00 CST, UTC still 2026-12-03), so the branch name is one day ahead of \`checked_at\`, \`reviewed_at\` and every document date, following the earlier cross-midnight reviews' convention.
