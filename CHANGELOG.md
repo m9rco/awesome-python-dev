@@ -1058,4 +1058,4 @@ Catalogue additions from the 2026-12-03 candidate review.
   entries remains 18. The review started 2026-12-03 23:30 CST; the scan
   branch is `feat/catalog-daily-20261204` from `date +%Y%m%d`, while `checked_at`,
   `reviewed_at` and every document date are 2026-12-03.
-  The commit crossed midnight (2026-12-04 00:00 CST, UTC still 2026-12-03), so the branch name is one day ahead of \`checked_at\`, \`reviewed_at\` and every document date, following the earlier cross-midnight reviews' convention.
+  The commit crossed midnight (2026-12-04 00:00 CST, UTC still 2026-12-03), so the branch name is one day ahead of `checked_at`, `reviewed_at` and every document date, following the earlier cross-midnight reviews' convention.

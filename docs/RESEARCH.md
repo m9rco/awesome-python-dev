@@ -2236,5 +2236,7 @@ re-checked concurrently against `/contents/<path>?ref=main` (the `.type` is
 during the review (12:46Z to 15:41Z) and the final value is recorded;
 `catscan`'s repo-level `pushed_at` is about an hour later than its `main`
 head commit, consistent with a release/tag push, and is noted in the entry.
-The scan branch was `__BRANCH__`; `checked_at` and every document date are
-2026-12-03.
+The scan branch was `feat/catalog-daily-20261204`; `checked_at` and every document date are
+2026-12-03. Only the branch name from `date +%Y%m%d` is one day ahead
+(the commit crossed midnight to 2026-12-04 CST, UTC still 2026-12-03),
+following the earlier cross-midnight reviews' convention.
