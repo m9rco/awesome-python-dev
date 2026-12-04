@@ -2240,3 +2240,97 @@ The scan branch was `feat/catalog-daily-20261204`; `checked_at` and every docume
 2026-12-03. Only the branch name from `date +%Y%m%d` is one day ahead
 (the commit crossed midnight to 2026-12-04 CST, UTC still 2026-12-03),
 following the earlier cross-midnight reviews' convention.
+
+### 2026-12-04 candidate review
+
+Searched the web and the GitHub search API for activity in the two weeks to
+2026-12-04. WebSearch surfaced the MCP second-anniversary surfaces (Skills over
+MCP, Tasks, Elicitation, File Uploads and MCP Apps), the `.mcpb` bundle format
+and MCP permission manifests, and the December coding-agent changelogs and
+first-party skill corpora. Those led to two batches of
+`gh api -X GET search/repositories` queries over `created:` and `pushed:`
+dates with `in:name,description` keywords: MCPB packaging and signing, MCP
+permission declarations and sandboxes, Python house-style skills, JAX
+traceback diagnostics, billable API-call guardrails, documentation agents and
+MCP servers, first-party skill corpora, Python debugger and coverage MCP,
+LSP bridges, rule-pack benchmarks and skill validators. The two batches
+returned 149 and 146 unique repositories; after deduplication against the
+221-entry catalog and filtering for an SPDX licence, a recent push and a
+concrete AI-development task, 219 candidates remained to inspect by single
+repository queries, READMEs and recursive git trees.
+
+Admitted five reference-only entries:
+
+- `google/skills` — 25,567 stars, Apache-2.0, created 2026-03-31, last pushed
+  2026-12-04T14:29:23Z, `main`, 1,673 blobs. Google's official Agent Skills
+  corpus: `skills/` covers Cloud Run, API Gateway MCP servers, BigQuery,
+  Genkit Python and n-tier serverless web apps, while `plugins/` carries
+  Claude Code, Codex, Antigravity and Gemini manifests with `.mcp.json` and
+  `mcp_config.json` definitions. 15 evidence blobs including both marketplace
+  files, `index.json`, `.gitmodules`, the Cloud developer plugin README and
+  MCP config, `skills/cloud/api-gateway-mcp-server/` and its Python validator,
+  `skills/cloud/developing-genkit-python/SKILL.md`,
+  `skills/cloud/google-cloud-solution-n-tier-serverless-web-app/SKILL.md` and
+  the link-checker workflow. Category `framework-best-practices`, following
+  the `aws-agent-toolkit` first-party corpus precedent.
+- `wntic/pyhouse` — 3 stars, MIT, created 2026-09-16, last pushed
+  2026-12-04T06:08:34Z, `main`, 138 blobs. Forty-nine Claude Code skills in
+  seven plugins impose a project-neutral house style on Python services:
+  naming, packaging, settings, toolchain, versioning, errors, tests and two
+  mutually exclusive hex/flat architectures, plus delivery, git and secrets
+  guards. 15 evidence blobs across README, LICENSE, CHANGELOG, both
+  marketplace and catalogue-reviewer files, five `SKILL.md` files, the git
+  commit command, the delivery spec, the secrets hook and
+  `tools/measure_skill_loading.py`. Category `python-skills`.
+- `Y-Chase/api-call-guardrail` — 0 stars, MIT, created 2026-11-28, last pushed
+  2026-12-04T05:45:47Z, `main`, 38 blobs. A skill for Python and
+  TypeScript/JavaScript AI codebases that caps billable API and LLM tool
+  calls with AST and regex scans, pinned Semgrep rules, a local price book,
+  `.api-guardrail/registry.json`, a daily dashboard and a policy-only mode
+  that merges a marked standard into an existing agent markdown file. 15
+  evidence blobs including the SKILL.md, the policy reference,
+  `install_mode.py`, six scanners and counters, Semgrep rules, a test and
+  `package.json`. Category `engineering-rules`.
+- `kakabisht/Docs-toolkit` — 2 stars, Apache-2.0, created 2026-11-26, last
+  pushed 2026-11-30T08:36:03Z, `main`, 235 blobs. One Go binary with
+  `check`, `graph`, `audit`, `agent-ready`, `convert`, `draft`, `agent` and
+  `mcp serve`; `internal/mcpctx/server.go` serves docs passages over MCP and
+  `internal/agent/approve.go` holds drafted pages for human approval with no
+  silent edits and no publishing. 15 evidence blobs across README, LICENSE,
+  `go.mod`, three docs, two CLI commands, five `internal/` modules and the CI
+  workflow. Category `documentation`.
+- `Synphonyte/mcpb` — 1 star, MIT, created 2026-11-20, last pushed
+  2026-11-28T04:31:28Z, `main`, 62 blobs. A Rust library and CLI that packs a
+  local MCP server into a one-click `.mcpb` zip with a validated
+  `manifest.json` (per-platform executables, user config, prompts, tools,
+  icons and resources), CMS signatures, trust metadata and `.mcpbignore`. 15
+  evidence blobs including `Cargo.toml`, seven `src/` modules,
+  `docs/signing.md`, `examples/pack.rs`, `tests/cli.rs` and the upstream-specs
+  workflow and manifest. Category `build-mcp`.
+
+Excluded: `siweina/mcp-permbridge` is a Zenodo preprint's research artifact
+whose Landlock/seccomp sandbox and client-config compilation overlap `tego`
+and whose headline results are the author's own evaluation; the official
+`modelcontextprotocol/mcpb` specification repository reports `NOASSERTION`
+and is upstream context rather than a candidate. `mlnomadpy/jax-diagnostics`
+(0 stars, created and pushed the same hour on 2026-11-21) is a narrow
+JAX-only traceback annotator held back on maturity. Also set aside:
+`wondelai`-style self-promoting benchmark datasets, unlicensed or
+`NOASSERTION` repositories, dozens of teaching-fork skill dumps,
+domain-specific MCP servers and the Antigravity-only `ui://` MCP Apps that
+overlap `context-inspector`, `cache-maxxing` and `prefix-cache-audit`.
+
+Verification: search API `stargazers_count` was again used only for discovery
+and was distorted several times; every admitted candidate was re-queried
+singly with `gh api repos/<owner>/<repo>` for stars, `pushed_at`, SPDX
+licence, creation date and default branch, once before the write and again
+before the commit. All 75 GitHub blob links in the five evidence lists were
+checked against each repository's recursive git tree and re-checked
+concurrently against `/contents/<path>?ref=main` (the `.type` is `file`);
+all five default branches are `main`. `google/skills` gained one star during
+the review (25,566 to 25,567) and the final value is recorded. The scan branch was
+`feat/catalog-daily-20261205`; `checked_at` and every document date are
+2026-12-04. Only the branch name from `date +%Y%m%d` is one day ahead (the
+commit crossed midnight to 2026-12-05 CST, UTC still 2026-12-04), following
+the earlier cross-midnight reviews' convention.
+

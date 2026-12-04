@@ -1059,3 +1059,52 @@ Catalogue additions from the 2026-12-03 candidate review.
   branch is `feat/catalog-daily-20261204` from `date +%Y%m%d`, while `checked_at`,
   `reviewed_at` and every document date are 2026-12-03.
   The commit crossed midnight (2026-12-04 00:00 CST, UTC still 2026-12-03), so the branch name is one day ahead of `checked_at`, `reviewed_at` and every document date, following the earlier cross-midnight reviews' convention.
+
+Catalogue additions from the 2026-12-04 candidate review.
+
+- Five reference-only entries, recorded from repository metadata, upstream
+  documentation, recursive file trees and licence files only: `google-skills`
+  (`framework-best-practices`, Google's official Agent Skills corpus for Cloud
+  Run, API Gateway, BigQuery, Genkit Python and serverless web recipes with
+  per-plugin MCP configs, 25,567 stars, Apache-2.0), `pyhouse` (`python-skills`,
+  49 Claude Code skills encoding a house style for Python services across seven
+  plugins, 3 stars, MIT), `api-call-guardrail` (`engineering-rules`, billable
+  API and LLM tool-call ceilings with AST scans, pinned Semgrep rules, a ledger
+  and a policy-only AGENTS.md mode, 0 stars, MIT), `docsbot` (`documentation`,
+  a Go CLI and MCP server that audits docs and drafts cited fixes from code
+  changes for human approval, 2 stars, Apache-2.0) and `mcpb` (`build-mcp`, a
+  Rust library and CLI packing a local MCP server into a one-click `.mcpb`
+  bundle with a validated manifest and signatures, 1 star, MIT).
+- All five are reference-only: their delivery routes are client marketplaces,
+  `npx skills add`, `claude plugin marketplace add`, `go install ...@latest`
+  and `cargo install` rather than a pinned commit, archive SHA-256 and reviewed
+  skill/rule/MCP recipe. No plugin, crate, binary, MCP server, scan, ledger,
+  dashboard, docs draft or cloud project was installed, configured or run, so
+  no MCP smoke result is recorded and `docs/LSP.md` is untouched; the count of
+  `kind: lsp` entries remains 18.
+- Catalog grows from 221 to 226 entries: 52 installable/configurable
+  integrations and 174 reference-only tools. The installable counts, the 18
+  LSP entries, the profiles, the source pins, every install recipe and every
+  release asset are unchanged; no adapter, website template or runtime script
+  was modified. `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were
+  updated in the same change.
+- Stars, push timestamps, SPDX licences, creation dates and default branches
+  come from `gh api repos/<owner>/<repo>`, refreshed before the write and
+  again before the commit; the search API's `stargazers_count` was used only
+  as a discovery signal. All 75 GitHub blob links in the five evidence lists
+  were checked against each repository's recursive git tree and re-checked
+  concurrently against the `/contents` endpoint with the branch in the `?ref=`
+  query string; all five default branches are `main`. WebSearch located the
+  MCPB bundle, permission-manifest and first-party skill-corpus lanes plus the
+  December coding-agent changelogs; candidates with no SPDX licence,
+  `NOASSERTION`, a duplicate upstream, a research-preprint-only deliverable or
+  a scenario already covered by `tego`, `python-dev-skills`, `mcp-extensions-kit`
+  or the cost-budget entries were excluded under the existing rules. The base
+  was taken from `git pull --rebase origin main` (HEAD `afffbf4`, PR #49, a
+  221-entry catalog) rather than a previous review's note.
+- The review started 2026-12-04 23:30 CST; the scan branch is
+  `feat/catalog-daily-20261205` from `date +%Y%m%d`, while `checked_at`,
+  `reviewed_at` and every document date are 2026-12-04. The commit crossed
+  midnight (2026-12-05 00:16 CST, UTC still 2026-12-04), so the branch name is
+  one day ahead of `checked_at`, `reviewed_at` and every document date,
+  following the earlier cross-midnight reviews' convention.
