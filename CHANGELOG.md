@@ -1108,3 +1108,49 @@ Catalogue additions from the 2026-12-04 candidate review.
   midnight (2026-12-05 00:16 CST, UTC still 2026-12-04), so the branch name is
   one day ahead of `checked_at`, `reviewed_at` and every document date,
   following the earlier cross-midnight reviews' convention.
+
+Catalogue additions from the 2026-12-05 candidate review.
+
+- Five reference-only entries, recorded from repository metadata, upstream
+  documentation, recursive file trees and licence files only: `ext-auth`
+  (`mcp-ecosystem`, the official MCP authorization extensions with stable
+  Enterprise-Managed Authorization and OAuth Client Credentials revisions plus
+  experimental DPoP and Workload Identity Federation profiles, 185 stars, MIT),
+  `ext-events` (`mcp-ecosystem`, the Tasks and Events Working Group incubation
+  space holding the beta server-initiated events specification behind
+  SEP-3415, 123 stars, Apache-2.0), `ag-ui` (`agent-frontend`, the frozen
+  AG-UI 1.0 agent-to-frontend event protocol with generated TypeScript,
+  Python and .NET SDKs, 22,653 stars, MIT), `mcp-gateway-registry`
+  (`mcp-ecosystem`, an organization-scale gateway and registry treating MCP
+  servers, agents and skills as one governed asset inventory with MCP Apps
+  support, 1,081 stars, Apache-2.0) and `temporal-mcp` (`mcp-ecosystem`,
+  Temporal's official pre-release read-only workflow investigation server,
+  12 stars, MIT).
+- Four of the five are first-party specification or vendor repositories found
+  by pairing WebSearch over the post-two-year MCP extension landscape with
+  targeted `gh api` org searches. `modelcontextprotocol/ext-apps` was reviewed
+  but excluded because its GitHub SPDX is `NOASSERTION` under the existing
+  licence rule; `alkhatibdev/dpolens` (privacy law packs, Apache-2.0) was the
+  runner-up held back because the security-tooling lane is dense.
+- Catalog grows from 226 to 231 entries: 52 installable/configurable
+  integrations and 179 reference-only tools. The installable counts, the 18
+  LSP entries, the profiles, the source pins, every install recipe and every
+  release asset are unchanged; `agent-frontend` is a new category for the
+  protocol lane, and `docs/LSP.md` is untouched. `docs/CATALOG.md`,
+  `docs/RESEARCH.md` and both READMEs were updated in the same change.
+- Stars, push timestamps, SPDX licences, creation dates and default branches
+  come from `gh api repos/<owner>/<repo>`, refreshed before the write and
+  again before the commit; the search API's `stargazers_count` was used only
+  as a discovery signal. All 69 GitHub blob links in the five evidence lists
+  were checked against each repository's recursive git tree and re-checked
+  concurrently against the `/contents` endpoint with the branch in the `?ref=`
+  query string; all five default branches are `main`. The search API's star
+  counts were again distorted and never trusted, and candidates that were
+  skill dumps, thin SEP-2640 demos, Antigravity-specific, generic hook kits or
+  already covered by `mcp-context-forge`, `wakeshift` or `hookbench` were
+  excluded under the existing rules. The base was taken from
+  `git pull --rebase origin main` (HEAD `ea20891`, PR #50, a 226-entry
+  catalog).
+- The review started 2026-12-05 23:30 CST and finished the same evening in
+  both CST and UTC, so the scan branch `feat/catalog-daily-20261205` and
+  `checked_at`, `reviewed_at` and every document date agree on 2026-12-05.

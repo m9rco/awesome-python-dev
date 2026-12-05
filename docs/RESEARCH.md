@@ -2334,3 +2334,75 @@ the review (25,566 to 25,567) and the final value is recorded. The scan branch w
 commit crossed midnight to 2026-12-05 CST, UTC still 2026-12-04), following
 the earlier cross-midnight reviews' convention.
 
+
+### 2026-12-05 candidate review
+
+The review started 2026-12-05 23:30 CST and finished the same evening in both
+CST and UTC, so the scan branch `feat/catalog-daily-20261205`, `checked_at`,
+`reviewed_at` and every document date agree on 2026-12-05. The base was taken
+from `git pull --rebase origin main` (HEAD `ea20891`, PR #50, a 226-entry
+catalog). The theme came from WebSearch: the MCP two-year extension wave has
+produced official extension repositories and an agent-to-frontend protocol,
+and targeted org searches turned them into the five admissions.
+
+Added, all reference-only:
+
+- `ext-auth` (`modelcontextprotocol/ext-auth`, `mcp-ecosystem`, 185 stars,
+  MIT): the official MCP authorization extensions - stable
+  Enterprise-Managed Authorization and OAuth Client Credentials revisions
+  keyed to core protocol revisions, experimental DPoP and Workload Identity
+  Federation. First-party specification source; `mcp-attest` remains the
+  community conformance harness.
+- `ext-events` (`modelcontextprotocol/ext-events`, `mcp-ecosystem`,
+  123 stars, Apache-2.0): the Tasks and Events Working Group incubation space
+  holding the beta server-initiated events specification
+  (`specification/beta/events/events.mdx`) behind SEP-3415; `wakeshift` is the
+  community server and `hookbench` the conformance harness, this is the spec
+  source.
+- `ag-ui` (`ag-ui-protocol/ag-ui`, `agent-frontend`, 22,653 stars, MIT): the
+  frozen AG-UI 1.0 agent-to-frontend event protocol with JSON Schema-backed
+  generated TypeScript, Python and .NET SDKs; positioned alongside MCP for
+  tools and A2A for agents. New category `agent-frontend` for protocol
+  entries that connect agents to user-facing applications.
+- `mcp-gateway-registry` (`agentic-community/mcp-gateway-registry`,
+  `mcp-ecosystem`, 1,081 stars, Apache-2.0): an organization-scale gateway
+  and registry treating MCP servers, agents and skills as one governed asset
+  inventory, with MCP Apps `ui://` support (`registry/core/mcp_apps.py`),
+  virtual servers, semantic search and EKS/ECS/Docker Compose deployments.
+- `temporal-mcp` (`temporalio/temporal-mcp`, `mcp-ecosystem`, 12 stars, MIT):
+  Temporal's official pre-release MCP server, read-only namespace, workflow
+  and history access over streamable HTTP or stdio with opt-in allowlisted
+  workflow starts.
+
+Reviewed and not taken:
+
+- `modelcontextprotocol/ext-apps` (3,198 stars, pushed 2026-11-30): the
+  official MCP Apps spec/SDK repository with four agent skills. Excluded
+  because the GitHub SPDX is `NOASSERTION` (a MIT-to-Apache transition file),
+  following the `sineframe/m3` and `openai/skills` precedent; worth revisiting
+  if upstream normalizes its licence metadata.
+- `alkhatibdev/dpolens` (18 stars, Apache-2.0, pushed 2026-11-28): privacy
+  law packs and organization policies as versioned, citable clauses over a
+  local CPU semantic search, with an MCP server. Genuine and current, but the
+  security-tooling lane is dense and the deliverable is a hosted
+  Docker-Compose platform; held as the runner-up.
+- `stevenke1981/skills-over-mcp-ts-server` (0 stars): a thin SEP-2640
+  publishing demo, same family rejected on 2026-12-01.
+- Generic Claude Code hook/permission kits (`poteto-guardrails`, `bash-guard`,
+  `audit-harness`) overlap the guardrail/hook lanes already covered;
+  `saizul/accessibility-a11y-skills` and `saizul/testing-qa-skills` are the
+  `saizul` dump series; `agenticos`-style agent platforms, X/social and
+  relationship MCP servers, video-editing skill bundles and a
+  0★ unreleased VS Code LSP bridge are off-positioning per earlier rules.
+
+Verification: search API `stargazers_count` was again used only for discovery
+and was not trusted; every admitted candidate was re-queried singly with
+`gh api repos/<owner>/<repo>` for stars, `pushed_at`, SPDX licence, creation
+date and default branch, once before the write and again before the commit.
+All 69 GitHub blob links in the five evidence lists were checked against each
+repository's recursive git tree and re-checked concurrently against
+`/contents/<path>?ref=main` (the `.type` is `file`; note the API returns
+compact JSON without a space after the colon, so a naive `"type": "file"`
+substring check fails everything). All five default branches are `main`.
+`mcp-gateway-registry` was pushed during the review window and the recorded
+`pushed_at` is the pre-commit observation.
