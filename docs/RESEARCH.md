@@ -2406,3 +2406,75 @@ compact JSON without a space after the colon, so a naive `"type": "file"`
 substring check fails everything). All five default branches are `main`.
 `mcp-gateway-registry` was pushed during the review window and the recorded
 `pushed_at` is the pre-commit observation.
+
+### 2026-12-06 candidate review
+
+The review started 2026-12-06 23:30 CST and finished the same evening in both
+CST and UTC, so the scan branch `feat/catalog-daily-20261206`, `checked_at`,
+`reviewed_at` and every document date agree on 2026-12-06. The base was taken
+from `git pull --rebase origin main` (HEAD `25dc00c`, PR #51, a 231-entry
+catalog). The theme came from pairing WebSearch over the post-two-year MCP
+extension map with targeted `gh api` org searches: official extension
+sources, first-party vendor corpora and the debugger lane that has been
+empty since the first review on 2026-11-15.
+
+Added, all reference-only:
+
+- `mcp-debugger` (`debugmcp/mcp-debugger`, `python-toolchain`, 197 stars,
+  MIT): a headless, agentic debugger over MCP driving real debuggers through
+  the Debug Adapter Protocol across ten languages including Python via
+  debugpy, running in CI runners, containers, Kubernetes pods and cloud-agent
+  sandboxes. Fills the dedicated-debugger lane empty for eighteen rounds.
+- `ext-skills` (`modelcontextprotocol/ext-skills`, `mcp-ecosystem`, 868
+  stars, Apache-2.0): the official Skills Over MCP extension source behind
+  SEP-2640 (`specification/beta/skills.md`), Beta `io.modelcontextprotocol/`
+  `skills` with per-file SHA-256 digests, 512-entry and 16 MiB caps and
+  content-bound approval; `skillcourier` remains the community consumer.
+- `microsoft-skills` (`microsoft/skills`, `framework-best-practices`,
+  3,316 stars, MIT): Microsoft's official corpus of 175 agent skills, custom
+  agents, AGENTS.md templates and MCP configurations for Azure SDK and AI
+  Foundry, with CI evals and multi-agent installs; first-party precedent per
+  `google-skills` and `aws-agent-toolkit`.
+- `mcp-interviewer` (`microsoft/mcp-interviewer`, `build-mcp`, 158 stars,
+  MIT): a first-party Python CLI that vets MCP servers before release with
+  constraint checks (specification conformance, tool poisoning, context
+  bloat, cross-provider limits), functional tests and optional LLM
+  evaluation, motivated by Microsoft Research's tool-space-interference work.
+- `aimock` (`CopilotKit/aimock`, `delivery-workflows`, 1,044 stars, MIT):
+  deterministic local mocking for AI application tests - one zero-dependency
+  package answering LLM APIs, MCP tools, A2A agents, AG-UI event streams,
+  vector databases and search on one port, with record-and-replay and drift
+  tests.
+
+Reviewed and not taken:
+
+- `microsoft/DebugMCP` (594 stars, MIT, pushed 2026-11-13): Microsoft's
+  VS Code-bound agent debugger. Complementary to `mcp-debugger` per its own
+  README comparison table, but it requires a running VS Code and shares the
+  lane; held as the runner-up.
+- `facebookexperimental/dapper` (17 stars, MIT, pushed 2026-12-04): Meta's
+  Rust debugging-session server over MCP, same lane as `mcp-debugger` and
+  younger.
+- `microsoft/mcp-gateway` (932 stars, MIT): a reverse proxy and management
+  layer for MCP servers, the same lane as the 2026-12-05
+  `mcp-gateway-registry` admission.
+- MCP Apps `ui://` search results (`mehul82099/apps-board-mcp`,
+  `ubukhari/mcp-apps-doctor`, `Peanuts1605/mcp-apps-workers-starter`,
+  `adner/CopilotStudioMCPApps`) are 0-2 star starters and demos; the official
+  `modelcontextprotocol/ext-apps` stays excluded for its `NOASSERTION` SPDX
+  per the 2026-12-05 rule. `microsoft/fabric-rti-mcp` and
+  `microsoft/skills-for-fabric` are Fabric-specific, `CopilotKit/openfuse`
+  is a personal-agent product, `phil65/agentpool` is an agent orchestration
+  framework and `ZeroPointRepo/awesome-hermes-skills` is a skill dump - all
+  off-positioning per existing rules.
+
+Verification: search API `stargazers_count` was used only for discovery and
+was not trusted; every admitted candidate was re-queried singly with
+`gh api repos/<owner>/<repo>` for stars, `pushed_at`, SPDX licence, creation
+date and default branch, once before the write and again before the commit.
+All 37 GitHub blob links in the five evidence lists were checked against each
+repository's recursive git tree and re-checked concurrently against
+`/contents/<path>?ref=main` (`.type` is `file`; the API returns compact
+JSON). All five default branches are `main`. `microsoft/skills` moved from
+3,315 to 3,316 stars between the two calibrations and the higher value is
+recorded throughout.
