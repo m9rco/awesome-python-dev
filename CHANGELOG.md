@@ -1154,3 +1154,42 @@ Catalogue additions from the 2026-12-05 candidate review.
 - The review started 2026-12-05 23:30 CST and finished the same evening in
   both CST and UTC, so the scan branch `feat/catalog-daily-20261205` and
   `checked_at`, `reviewed_at` and every document date agree on 2026-12-05.
+
+Catalogue additions from the 2026-12-06 candidate review.
+
+- Five reference-only entries, recorded from repository metadata, upstream
+  documentation, recursive file trees and licence files only: `mcp-debugger`
+  (`python-toolchain`, a headless agentic debugger over MCP driving real
+  debuggers through DAP across ten languages including Python via debugpy,
+  197 stars, MIT), `ext-skills` (`mcp-ecosystem`, the official Skills
+  extension behind SEP-2640 with per-file digests and content-bound approval,
+  868 stars, Apache-2.0), `microsoft-skills` (`framework-best-practices`,
+  Microsoft's official corpus of 175 agent skills, custom agents,
+  AGENTS.md templates and MCP configurations, 3,316 stars, MIT),
+  `mcp-interviewer` (`build-mcp`, a first-party Python CLI that vets MCP
+  servers with constraint checks, functional tests and LLM evaluation,
+  158 stars, MIT) and `aimock` (`delivery-workflows`, deterministic local
+  mocking of LLM APIs, MCP tools, A2A agents, AG-UI event streams, vector
+  databases and search, 1,044 stars, MIT).
+- `mcp-debugger` fills the dedicated-debugger lane empty since the first
+  review; `ext-skills` and `microsoft-skills` are first-party specification
+  and vendor sources found by pairing WebSearch with targeted org searches.
+  `microsoft/DebugMCP` was reviewed and held as the runner-up.
+- Catalog grows from 231 to 236 entries: 52 installable/configurable
+  integrations and 184 reference-only tools. The installable counts, the 18
+  LSP entries, the profiles, the source pins, every install recipe and every
+  release asset are unchanged; `docs/CATALOG.md`, `docs/RESEARCH.md` and both
+  READMEs were updated in the same change, including the `docs/CATALOG.md`
+  header count that had drifted one round behind.
+- Stars, push timestamps, SPDX licences, creation dates and default branches
+  come from `gh api repos/<owner>/<repo>`, refreshed before the write and
+  again before the commit; the search API's `stargazers_count` was used only
+  as a discovery signal. All 37 GitHub blob links in the five evidence lists
+  were checked against each repository's recursive git tree and re-checked
+  concurrently against the `/contents` endpoint with the branch in the
+  `?ref=` query string; all five default branches are `main`. The base was
+  taken from `git pull --rebase origin main` (HEAD `25dc00c`, PR #51, a
+  231-entry catalog).
+- The review started 2026-12-06 23:30 CST and finished the same evening in
+  both CST and UTC, so the scan branch `feat/catalog-daily-20261206` and
+  `checked_at`, `reviewed_at` and every document date agree on 2026-12-06.
