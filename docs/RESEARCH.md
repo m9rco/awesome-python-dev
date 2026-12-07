@@ -2478,3 +2478,82 @@ repository's recursive git tree and re-checked concurrently against
 JSON). All five default branches are `main`. `microsoft/skills` moved from
 3,315 to 3,316 stars between the two calibrations and the higher value is
 recorded throughout.
+
+
+### 2026-12-07 candidate review
+
+The review started 2026-12-07 23:31 CST and finished the same evening in both
+CST and UTC, so the scan branch `feat/catalog-daily-20261207`, `checked_at`,
+`reviewed_at` and every document date agree on 2026-12-07. The base was taken
+from `git pull --rebase origin main` (HEAD `9c9c93c`, PR #52, a 236-entry
+catalog). The theme came from pairing WebSearch over the post-two-year MCP
+extension and agent-skill ecosystem with targeted `gh api` keyword searches:
+first-party skill/agent evaluation harnesses and benchmarks, and a real
+LSP-to-MCP bridge with published measurements.
+
+Added, all reference-only:
+
+- `waza` (`microsoft/waza`, `build-mcp`, 1,533 stars, MIT): a first-party
+  Microsoft Go CLI that evaluates skills, prompts, agent workflows and custom
+  agents from repository, CLI and MCP scenarios with graded trials, selected-
+  file evidence, assurance profiles, controlled release policies and a CI
+  regression gate; README, licence, CHANGELOG and the concepts/quick-start/
+  ci-cd/evidence-review/releases docs were read.
+- `skillsbench` (`benchflow-ai/skillsbench`, `skill-ecosystem`, 1,954 stars,
+  Apache-2.0): a benchmark that measures how well agent skills work and how
+  effectively agents use them, with versioned tasks, multiple harnesses,
+  skill-invocation-surface notes and an AgentBeats leaderboard; README,
+  licence, CONTRIBUTING, dataset-versioning, instruction-guidelines and the
+  harness docs were read.
+- `skill-up` (`alibaba/skill-up`, `skill-ecosystem`, 1,549 stars, Apache-2.0):
+  a first-party Alibaba toolkit to evaluate Agent Skills and environments with
+  multi-judge, evidence-backed evals, observe skill behaviour in use and evolve
+  a skill from measured results; README, licence, CHANGELOG, AGENTS.md and the
+  getting-started/writing-evals/cli-reference/multi-judge/feedback-loop docs
+  were read.
+- `pharos-mcp` (`LoganBresnahan/pharos-mcp`, `mcp-ecosystem`, 4 stars,
+  Apache-2.0): a headless Gleam LSP-to-MCP bridge handing pyright, rust-
+  analyzer, tsserver, gopls, jdtls and 18 more language servers to an MCP
+  client, with a machine-generated 5-language x 70-question x 3-trial accuracy
+  study and per-question data; README, licence, CHANGELOG, CONTRIBUTING,
+  CLAUDE.md, src/pharos.gleam and the bench harness/oracle/score scripts were
+  read.
+- `agentests` (`feuersteiner/agentests`, `engineering-skills`, 77 stars, MIT):
+  a TypeScript/npm CLI that compiles a plain-language decision into narrow
+  yes-or-no evals, proves them on the project's own tests and blocks any commit
+  that breaks the decision with a pre-commit hook; README, licence, AGENTS.md
+  and the compile/eval/run commands and decide engine were read.
+
+Reviewed and not taken:
+
+- `microsoft/DebugMCP`, `microsoft/mcp-gateway`, `facebookexperimental/dapper`
+  and the earlier 0-star LSP bridges are already covered or were held in prior
+  passes; `pharos-mcp` is the first bridge here with a reproducible benchmark.
+- `jcodemunch-mcp` (2,900 stars) is SPDX `NOASSERTION` and commercial use needs
+  a paid licence, so it is excluded per the `sineframe/m3` / `ext-apps` rule.
+- `HKUDS/CLI-Anything` (71,678 stars), `mvanhorn/last30days-skill` (81,781),
+  `cathrynlavery/diagram-design` (80,228) and `ScaleDockHQ/better-supabase`
+  are high-star but off-positioning (desktop-CLI generation, social research,
+  diagram rendering and a Supabase plugin bundle) with no Python/Web
+  development-toolkit task at their centre.
+- Skill-security dumps (`awarexone/public-skills-builder`, `an1zy/skillguard`,
+  `manishgoel90/skill-shield`, `OsamaWehbi/skill-vet` and peers), instruction
+  linters (`lintsure/lintsure`, `skillland-io/skill-validator`,
+  `WispAgents/ingrain`, `mrzroot/agentforge`) and agent test harnesses
+  (`stepan4002/plumbcheck`, `Arashomranpour/AgentTrace`,
+  `Yalakala-Naveen/failloud`) all overlap existing lanes
+  (`skillspector`, `skillsaw`, `rulebook`, `ai-rulez`, `mcp-assert`, `eval-view`,
+  `mcp-spy`, `verdict-qa`); several also lack an SPDX licence or are 0-2 stars.
+- `LoganBresnahan/pharos-mcp` was admitted despite 4 stars and a push just
+  outside the two-week window because it has a full Gleam implementation,
+  an Apache-2.0 licence, CONTRIBUTING/CHANGELOG/CLAUDE.md and a published,
+  mechanically scored benchmark; the head commit and tree were confirmed.
+
+Verification: search API `stargazers_count` was used only for discovery and
+was not trusted; every admitted candidate was re-queried singly with
+`gh api repos/<owner>/<repo>` for stars, `pushed_at`, SPDX licence, creation
+date and default branch, once before the write and again before the commit.
+All GitHub blob links in the five evidence lists were checked against each
+repository's recursive git tree and re-checked concurrently against
+`/contents/<path>?ref=main` (`.type` is `file`; the API returns compact JSON).
+All five default branches are `main`.
