@@ -1193,3 +1193,39 @@ Catalogue additions from the 2026-12-06 candidate review.
 - The review started 2026-12-06 23:30 CST and finished the same evening in
   both CST and UTC, so the scan branch `feat/catalog-daily-20261206` and
   `checked_at`, `reviewed_at` and every document date agree on 2026-12-06.
+
+
+Catalogue additions from the 2026-12-07 candidate review.
+
+- Five reference-only entries, recorded from repository metadata, upstream
+  documentation, recursive file trees and licence files only: `waza`
+  (`build-mcp`, a first-party Microsoft Go CLI evaluating skills, prompts,
+  agent workflows and custom agents as CI regression gates, 1,533 stars, MIT),
+  `skillsbench` (`skill-ecosystem`, a benchmark of how well skills work and
+  how effectively agents use them, 1,954 stars, Apache-2.0), `skill-up`
+  (`skill-ecosystem`, a first-party Alibaba evidence-backed skill evaluator
+  and evolver, 1,549 stars, Apache-2.0), `pharos-mcp` (`mcp-ecosystem`, a
+  headless LSP-to-MCP bridge with a published five-language accuracy study,
+  4 stars, Apache-2.0) and `agentests` (`engineering-skills`, compiles a
+  plain-language decision into yes-or-no evals that gate commits, 77 stars,
+  MIT).
+- `waza`, `skillsbench` and `skill-up` fill the first-party skill/agent
+  evaluation and evolution lane; `pharos-mcp` adds a real LSP bridge with a
+  reproducible benchmark; `agentests` opens a "linting for intent" lane.
+- Catalog grows from 236 to 241 entries: 52 installable/configurable
+  integrations and 189 reference-only tools. The installable counts, the 18
+  LSP entries, the profiles, the source pins, every install recipe and every
+  release asset are unchanged; `docs/CATALOG.md`, `docs/RESEARCH.md` and both
+  READMEs were updated in the same change.
+- Stars, push timestamps, SPDX licences, creation dates and default branches
+  come from `gh api repos/<owner>/<repo>`, refreshed before the write and
+  again before the commit; the search API's `stargazers_count` was used only
+  as a discovery signal. All GitHub blob links in the five evidence lists
+  were checked against each repository's recursive git tree and re-checked
+  concurrently against the `/contents` endpoint with the branch in the
+  `?ref=` query string; all five default branches are `main`. The base was
+  taken from `git pull --rebase origin main` (HEAD `9c9c93c`, PR #52, a
+  236-entry catalog).
+- The review started 2026-12-07 23:31 CST and finished the same evening in
+  both CST and UTC, so the scan branch `feat/catalog-daily-20261207` and
+  `checked_at`, `reviewed_at` and every document date agree on 2026-12-07.
