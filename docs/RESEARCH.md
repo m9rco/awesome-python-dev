@@ -2557,3 +2557,88 @@ All GitHub blob links in the five evidence lists were checked against each
 repository's recursive git tree and re-checked concurrently against
 `/contents/<path>?ref=main` (`.type` is `file`; the API returns compact JSON).
 All five default branches are `main`.
+
+
+### 2026-12-08 candidate review
+
+The review started 2026-12-08 23:30 CST and finished after midnight, at
+2026-12-09 00:1x CST (still 2026-12-08 in UTC). Following the established
+cross-midnight convention, the scan branch `feat/catalog-daily-20261209` takes its name from
+`date +%Y%m%d`, while `checked_at`, `reviewed_at` and every document date
+are 2026-12-08, the day the review began and the UTC date throughout. The base
+was taken from `git pull --rebase origin main` (HEAD `6ede496`, PR #53, a
+241-entry catalog). The theme came from pairing WebSearch over the official
+MCP extension and first-party skill corpus ecosystem with targeted
+`gh api` keyword and org-enumeration searches: completing the official MCP
+extension source set, extending first-party platform corpora, and adding
+coding-agent cost and session governance.
+
+Added, all reference-only:
+
+- `ext-tasks` (`modelcontextprotocol/ext-tasks`, `mcp-ecosystem`, 74 stars,
+  Apache-2.0): the official Tasks extension (`io.modelcontextprotocol/tasks`,
+  SEP-2663) with durable task handles for long-running work, approval flows
+  and call-now/fetch-later APIs; README, licence, CONTRIBUTING, MAINTAINERS,
+  the `2026-07-28` specification, both dated schema snapshots and the
+  TypeScript client/receiver/core sources were read.
+- `cloudflare-skills` (`cloudflare/skills`, `framework-best-practices`,
+  3,615 stars, Apache-2.0): Cloudflare's own Agent Skills corpus for Workers,
+  the Agents SDK and the Developer Platform with Claude Code/Codex/Copilot/
+  Cursor plugin manifests, `mcp.json`, a Workers rule and per-skill reference
+  trees; README, licence, CONTRIBUTING, the plugin/marketplace manifests,
+  `rules/workers.mdc` and representative SKILL.md and reference files were read.
+- `gemini-skills` (`google-gemini/gemini-skills`,
+  `framework-best-practices`, 5,166 stars, Apache-2.0): Google's first-party
+  Gemini API skills for the Interactions/Decisions APIs, the Live API, the CLI
+  and media generation in Python and TypeScript, with published eval gains;
+  README, licence, plugin manifests and the five SKILL.md files with their
+  migration and script references were read.
+- `token-economizer` (`microsoft/TokenEconomizer`, `delivery-workflows`,
+  8,477 stars, MIT): a Microsoft Research / UC Berkeley black-box cost-control
+  system that learns from prior sessions to apply micro-skills, tool pruning
+  and failure-loop intervention, with measured SWE-Bench reductions; README,
+  licence, CLAUDE.md, architecture and plugin docs, the marketplace manifest
+  and the experiment runner / `te_bench` mechanism sources were read.
+- `agent-session-insights` (`markrussinovich/agent-session-insights`,
+  `delivery-workflows`, 114 stars, MIT): offline, evidence-linked session
+  reports with complete messages, per-model token and cost comparisons and a
+  zoomable replay timeline for six conversation sources; README, licence,
+  DESIGN.md, MAINTAINING.md, pyproject.toml, the review/render/accounting/
+  discovery modules, the review prompt and the three in-repo skills were read.
+
+Reviewed and not taken:
+
+- `itsthecsguy/ratchet`, `ArtJack/verdict`, `mcpspan/mcpspan`,
+  `lsmman/mcp-extensions-kit` and `shreyassaw5394/debuganything` are already
+  in the catalog; repository/id checks caught them before admission.
+- `modelcontextprotocol/conformance` and `modelcontextprotocol/ext-apps`
+  carry SPDX `NOASSERTION`, and `anthropics/oss-scanner` is a service
+  registration repository rather than a development toolkit, so all three
+  were held per the existing `NOASSERTION`/off-positioning rule.
+- SEP-2640 pilot and MCP Apps demos (`sahenjp/mekiki`, `seedfunded/sep2640`,
+  `stevenke1981/fastmcp-skills-example`, `scyang13/evalgate`,
+  `lcjanke2020/py-debug-mcp`, `Chandramani/mcp-server-patterns`,
+  `sagacioussid02/mcp-file-transfer`, `Umer-2612/mcp-eval-gate`,
+  `clirimajeti/codemyrules`, `AgentLatch/agent-latch`) were mostly 0-star or
+  licence-less prototypes created in the review window, with no maintained
+  documentation or distinct AI development task.
+- High-star search hits such as `andrew-babo/muse4ai`, `phuryn/mini-harness`,
+  `ethanplusai/designtaste`, `Heyvhuang/copybook-skills`,
+  `marekkirejczyk/skills`, `eust-w/open-robotics-plugin`,
+  `JetBrains/benjamin-plus-skill`, `tartini-ai/agent-traffic-analytics` and
+  `vercel/board` are content/design/robotics/analytics products with no
+  Python or Web development-toolkit task at their centre; their search-API
+  star counts were used only as discovery signals and are not recorded here.
+
+Verification: search API `stargazers_count` was used only for discovery and
+was not trusted; every admitted candidate was re-queried singly with
+`gh api repos/<owner>/<repo>` for stars, `pushed_at`, SPDX licence, creation
+date and default branch, once before the write and again before the commit.
+`microsoft/TokenEconomizer` moved from 8,476 to 8,477 stars and
+`google-gemini/gemini-skills` received a new push (`2026-12-08T16:12:13Z`)
+between the two calibrations; the higher star count and the newer push
+timestamp are recorded throughout, and all evidence blobs were re-verified
+after the push. All 63 GitHub blob links in the five evidence lists were
+checked against each repository's recursive git tree and re-checked
+concurrently against `/contents/<path>?ref=main` (`.type` is `file`; the API
+returns compact JSON). All five default branches are `main`.
