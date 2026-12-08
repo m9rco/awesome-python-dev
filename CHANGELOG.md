@@ -1229,3 +1229,46 @@ Catalogue additions from the 2026-12-07 candidate review.
 - The review started 2026-12-07 23:31 CST and finished the same evening in
   both CST and UTC, so the scan branch `feat/catalog-daily-20261207` and
   `checked_at`, `reviewed_at` and every document date agree on 2026-12-07.
+
+
+Catalogue additions from the 2026-12-08 candidate review.
+
+- Five reference-only entries, recorded from repository metadata, upstream
+  documentation, recursive file trees and licence files only: `ext-tasks`
+  (`mcp-ecosystem`, the official MCP Tasks extension for durable long-running
+  operations with dated immutable schemas and a TypeScript SDK, 74 stars,
+  Apache-2.0), `cloudflare-skills` (`framework-best-practices`, Cloudflare's
+  own Agent Skills corpus for Workers, the Agents SDK and the Developer
+  Platform with plugin manifests, an MCP server and a Workers rule, 3,615
+  stars, Apache-2.0), `gemini-skills` (`framework-best-practices`, Google's
+  first-party Gemini API skills across Python and TypeScript with published
+  eval gains, 5,166 stars, Apache-2.0), `token-economizer`
+  (`delivery-workflows`, a black-box cost-control layer that learns from past
+  coding-agent sessions, 8,477 stars, MIT) and `agent-session-insights`
+  (`delivery-workflows`, offline evidence-linked session reports with token
+  and cost comparisons and a replay timeline, 114 stars, MIT).
+- `ext-tasks` completes the official MCP extension source set alongside
+  `ext-auth`, `ext-events` and `ext-skills`; `cloudflare-skills` and
+  `gemini-skills` extend the first-party platform corpus lane; and
+  `token-economizer` and `agent-session-insights` open experience-driven cost
+  intervention and review-artifact lanes distinct from the existing session
+  indexing and telemetry entries.
+- Catalog grows from 241 to 246 entries: 52 installable/configurable
+  integrations and 194 reference-only tools. The installable counts, the 18
+  LSP entries, the profiles, the source pins, every install recipe and every
+  release asset are unchanged; `docs/CATALOG.md`, `docs/RESEARCH.md` and both
+  READMEs were updated in the same change.
+- Stars, push timestamps, SPDX licences, creation dates and default branches
+  come from `gh api repos/<owner>/<repo>`, refreshed before the write and
+  again before the commit; the search API's `stargazers_count` was used only
+  as a discovery signal. All 63 GitHub blob links in the five evidence lists
+  were checked against each repository's recursive git tree and re-checked
+  concurrently against the `/contents` endpoint with the branch in the
+  `?ref=` query string; all five default branches are `main`. The base was
+  taken from `git pull --rebase origin main` (HEAD `6ede496`, PR #53, a
+  241-entry catalog).
+- The review started 2026-12-08 23:30 CST and finished after midnight at
+  2026-12-09 00:1x CST (still 2026-12-08 UTC). Following the cross-midnight
+  convention used in earlier reviews, the scan branch `feat/catalog-daily-20261209` takes its
+  name from `date +%Y%m%d`, while `checked_at`, `reviewed_at` and every
+  document date are 2026-12-08.
