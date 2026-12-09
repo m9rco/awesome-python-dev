@@ -2642,3 +2642,84 @@ after the push. All 63 GitHub blob links in the five evidence lists were
 checked against each repository's recursive git tree and re-checked
 concurrently against `/contents/<path>?ref=main` (`.type` is `file`; the API
 returns compact JSON). All five default branches are `main`.
+
+### 2026-12-09 candidate review
+
+The review started 2026-12-09 23:30 CST (15:30 UTC) and ran the same evening;
+CST and UTC both fall on 2026-12-09, so the scan branch name from
+`date +%Y%m%d`, `checked_at`, `reviewed_at` and every document date agree on
+2026-12-09 with no cross-midnight split. The base was taken from
+`git pull --rebase origin main` (HEAD `0a31028`, PR #56, a 246-entry catalog).
+The theme came from pairing WebSearch over the first-party Agent Skills corpus
+and MCP extension ecosystem with targeted `gh api` keyword and org-enumeration
+searches: completing first-party platform corpus coverage (Hub/payments/database)
+and adding the two official MCP WG repos that cover the interceptor and
+resource-operations proposals.
+
+Added, all reference-only:
+
+- `huggingface-skills` (`huggingface/skills`, `framework-best-practices`,
+  11,493 stars, Apache-2.0): Hugging Face's official Agent Skills for the Hub,
+  with a `hf-cli` skill generated from the installed CLI and on-demand
+  dataset/training/evaluation/cloud workflows; README, licence, the generated
+  `agentsmd/AGENTS.md`, the hf-cli and Python-env-setup skills, the distribution
+  builder and the Claude/Cursor/Gemini manifests and MCP config were read.
+- `stripe-ai` (`stripe/ai`, `framework-best-practices`, 2,123 stars, MIT):
+  Stripe's official skills and plugins for connect flows, Stripe Apps, metered
+  billing and recommendations across five harnesses, plus a hosted OAuth MCP
+  server; README, licence, contributing guide, plugin manifests and the
+  connect-recommend and stripe-apps skills were read.
+- `supabase-agent-skills` (`supabase/agent-skills`, `framework-best-practices`,
+  3,216 stars, MIT): Supabase's two official skills - a Supabase playbook and a
+  portable Postgres best-practices pack usable by 18+ agents; README, licence,
+  AGENTS.md, contributing guide, MCP config, the Postgres skill and a query
+  reference were read.
+- `mcp-interceptors` (`modelcontextprotocol/experimental-ext-interceptors`,
+  `mcp-ecosystem`, 29 stars, Apache-2.0): the Interceptors WG's multi-language
+  reference implementation of the proposed SEP-2624 extension, chaining auth,
+  policy, logging and gateway middleware around tool calls; README, licence,
+  per-language CI, the C# SDK readme/architecture and the interceptor-proxy
+  sample were read.
+- `mcp-filesystems` (`modelcontextprotocol/experimental-ext-filesystems`,
+  `mcp-ecosystem`, 6 stars, Apache-2.0): the Filesystems WG's resource-operations
+  extension - scoped listing, glob/search, bulk and partial reads,
+  revision-based write concurrency and stat - with a Python reference SDK and
+  conformance scenarios; README, licence, AGENTS.md, contributing guide, the
+  problem statements, the strawman proposal and the Python SDK manifest, server
+  and resource-operations tests were read.
+
+Reviewed and not taken:
+
+- `sidharthrajaram/walle` (583 stars, MIT) is a macOS disk/menu-bar utility that
+  cleans up agent scratch artifacts; it has a skill but no Python or Web
+  development-toolkit task, so it is off-positioning.
+- `dhruvja/prove-tests` (5 stars, MIT) overlaps `honest-tests`/`failcast` on
+  diff-scoped test verification; `M-2000-0/agentvet` and `ancker1/agentcop`
+  (0/5 stars, MIT) overlap `skillspector`/`skillsaw`/`agentcheck`/`codex-config-doctor`
+  on skill and config linting; `capture0x/redwitness` (159 stars, AGPL-3.0) is an
+  LLM-app pentest platform distinct from Python/Web development tooling and
+  carries a copyleft licence.
+- `welthusai/welthus-mcp` (0 stars, 13 KB) and `xiaobu573040026/vscode-agent-bridge`
+  (0 stars) are unpublished prototypes; other MCP verification/security hits
+  (`sahenjp/mekiki`, `modelcontextprotocol/conformance`, `ext-apps`,
+  `anthropics/oss-scanner`) are already in the catalog, SPDX `NOASSERTION`, or a
+  service-registration repository.
+- `anthropics/claude-code-action` (10,257 stars, MIT) is a well-established
+  general-purpose GitHub Action created 2025-05, not a new candidate from the
+  review window; first-party org enumeration (anthropics/modelcontextprotocol/
+  huggingface) was used mainly to find the two WG repos and the HF corpus.
+- High-star or off-positioning search hits (job-search/video/content skills,
+  formal-verification UI frameworks, hardware/PCB workflows and discovery
+  aggregators) were used only as discovery signals and are not recorded here.
+
+Verification: search API `stargazers_count` was used only for discovery and was
+not trusted; every admitted candidate was re-queried singly with
+`gh api repos/<owner>/<repo>` for stars, `pushed_at`, SPDX licence, creation
+date and default branch, once before the write and again before the commit.
+All five default branches are `main`. All 41 GitHub blob links in the five
+evidence lists were checked against each repository's recursive git tree and
+re-checked concurrently against `/contents/<path>?ref=main` (`.type` is `file`;
+the API returns compact JSON); one transient EOF on
+`supabase/agent-skills/AGENTS.md` was retried and confirmed present. No install
+recipe, MCP handshake, hook or skill execution was run - every admitted entry
+is `install: null`, `kind: reference`.
