@@ -453,6 +453,37 @@ Catalogue additions from the 2026-11-18 candidate review.
   `kind: lsp` entry.
 
 
+Catalogue additions from the 2026-12-09 candidate review.
+
+- Five reference-only entries, recorded from repository metadata, upstream
+  documentation, file trees and licence files only: `huggingface-skills`
+  (`framework-best-practices`, Hugging Face's official Hub Agent Skills with an
+  hf-cli skill generated from the installed CLI, 11,493 stars), `stripe-ai`
+  (`framework-best-practices`, Stripe's official payment-integration skills and
+  plugins across five harnesses, 2,123 stars), `supabase-agent-skills`
+  (`framework-best-practices`, Supabase's two official skills plus a portable
+  Postgres rules pack for 18+ agents, 3,216 stars), `mcp-interceptors`
+  (`mcp-ecosystem`, the official Interceptors WG reference implementation of the
+  proposed SEP-2624 extension, 29 stars) and `mcp-filesystems`
+  (`mcp-ecosystem`, the official Filesystems WG resource-operations extension
+  with a Python SDK and conformance scenarios, 6 stars).
+- All five are reference-only (`install: null`, `kind: reference`): no plugin or
+  SDK was installed and no MCP handshake, hook or skill execution was run. All
+  41 recorded GitHub blob evidence links were validated against each
+  repository's recursive git tree and re-checked against `/contents/<path>?ref=main`
+  on `main`; stars and `last_pushed_at` are the dated `gh api` observation
+  refreshed immediately before the write. No launcher, profile or installer
+  behaviour was changed.
+- The catalog now holds 251 entries: 52 installable resources (24 skills, 6
+  rule packs, 20 MCP servers, and 2 LSP bridges) and 199 references.
+  `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the
+  same change; `docs/LSP.md` is untouched because this pass added no
+  `kind: lsp` entry.
+- The review started 2026-12-09 23:30 CST (15:30 UTC) and stayed within
+  calendar day 2026-12-09 in both CST and UTC, so the `date +%Y%m%d` scan
+  branch name, `checked_at`, `reviewed_at` and every document date agree on
+  2026-12-09 with no cross-midnight split.
+
 ## npm shell 0.1.1 — 2026-10-28
 
 - Honor HTTP/HTTPS proxy environment variables for GitHub runtime downloads,
