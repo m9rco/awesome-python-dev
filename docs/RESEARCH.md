@@ -2723,3 +2723,72 @@ the API returns compact JSON); one transient EOF on
 `supabase/agent-skills/AGENTS.md` was retried and confirmed present. No install
 recipe, MCP handshake, hook or skill execution was run - every admitted entry
 is `install: null`, `kind: reference`.
+
+
+### 2026-12-10 candidate review
+
+The review started 2026-12-10 23:30 CST (15:30 UTC) and ran the same evening;
+CST and UTC both fall on 2026-12-10, so the scan branch name from
+`date +%Y%m%d`, `checked_at` and every document date agree on 2026-12-10 with
+no cross-midnight split. The base was taken from `git pull --rebase origin main`
+(HEAD `7416d39`, PR #57, a 251-entry catalog). The theme came from WebSearch
+over the first-party Agent Skills directory and new MCP extension work, paired
+with targeted `gh api` repo lookups: filling more gaps in the vendor-official
+skills corpus (GraphQL/Apollo, Firebase, Neon/Postgres, CodeRabbit review) and
+adding a protocol-level client-to-server File Uploads reference.
+
+Added, all reference-only:
+
+- `apollo-skills` (`apollographql/skills`, `framework-best-practices`, 140
+  stars, MIT): Apollo's official Agent Skills for GraphQL and Apollo tooling -
+  Apollo Client, Federation, Server, Router, Kotlin/iOS, MCP server and
+  GraphQL schema/operations. README, licence, AGENTS.md, both plugin
+  manifests, `.mcp.json`, six SKILL.md playbooks, a Client integration
+  reference and the validate-skills CI workflow were read.
+- `firebase-agent-skills` (`firebase/agent-skills`, `framework-best-practices`,
+  545 stars, Apache-2.0): Firebase's official Agent Skills for Web/app
+  backends - Auth, Firestore, Hosting, SSR, Data Connect, AI Logic, Analytics,
+  Crashlytics, Remote Config and a security-rules auditor. The canonical
+  repository is `firebase/agent-skills` (the `firebase/skills` path redirects
+  to it). README, licence, contributing guide, `.mcp.json`, per-agent
+  marketplace manifests and six SKILL.md playbooks were read.
+- `coderabbit-skills` (`coderabbitai/skills`, `engineering-skills`, 243 stars,
+  MIT): CodeRabbit's official review, secure, autofix and config skills plus a
+  stdio MCP connector and standalone CLI across 35+ coding agents. README,
+  licence, `docs/mcp.md`, `docs/versioning.md`, four SKILL.md playbooks, the
+  MCP-packaged code-review skill and the evals harness were read.
+- `neon-agent-skills` (`neondatabase/agent-skills`, `framework-best-practices`,
+  122 stars, Apache-2.0): Neon's official skills and multi-agent plugin packs
+  for Lakebase Postgres - overview, Postgres best practices, branching,
+  egress, Auth, Realtime, Object Storage, Functions, Data API and AI Gateway -
+  with a scored evals harness. README, licence, AGENTS.md, contributing guide,
+  plugin and MCP manifests, two agents' skills and an eval README were read.
+- `mcp-upload` (`imaadkhan-tz/mcp-upload`, `mcp-ecosystem`, 3 stars,
+  Apache-2.0): short-lived single-use upload tickets for MCP servers, so file
+  bytes are posted over HTTPS and streamed to a backend without crossing the
+  model context; Python library for the official SDK, FastMCP and SEP-2631.
+  README, licence, SECURITY.md, changelog, pyproject, guide, core modules and
+  adapters were read.
+
+De-duplication: skill dumps and single-source rule syncs, generic MCP security
+scanners and review harnesses, codebase-map tools, 0-star unreleased LSP
+bridges and domain-specific MCP servers were skipped. `firecrawl/skills`
+(ISC) was excluded - its tree is a large generic `alexandria/` research-task
+dataset unrelated to Python/Web toolkits. `angular/skills` (747 stars) has no
+SPDX licence and `browserbase/skills` is NOASSERTION, so both were excluded by
+the licence rule; `vercel-labs/skills` is the already-catalogued `skills-cli`;
+`neo`/`neondatabase` Postgres guidance overlaps the admitted Neon corpus.
+The four first-party corpora and the File Uploads library use distinct
+repositories not already in the catalog.
+
+Verification: search API `stargazers_count` was used only for discovery and
+was not trusted; every admitted candidate was re-queried singly with
+`gh api repos/<owner>/<repo>` for stars, `pushed_at`, SPDX licence, default
+branch and the canonical `full_name`, once before the write and again before
+the commit. All five default branches are `main`. All 63 GitHub blob links in
+the five evidence lists were checked against each repository's recursive git
+tree and re-checked concurrently against `/contents/<path>?ref=main`
+(`.type` is `file`; unauthenticated parallel requests hit an API rate limit,
+so the check was re-run with the authenticated token at lower concurrency -
+63/63 present). No install recipe, MCP handshake, hook or skill execution was
+run - every admitted entry is `install: null`, `kind: reference`.
