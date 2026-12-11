@@ -1333,3 +1333,9 @@ Catalogue additions from the 2026-12-08 candidate review.
   convention used in earlier reviews, the scan branch `feat/catalog-daily-20261209` takes its
   name from `date +%Y%m%d`, while `checked_at`, `reviewed_at` and every
   document date are 2026-12-08.
+
+Catalogue additions from the 2026-12-11 candidate review.
+
+- Added five reference-only, first-party Agent Skills corpora: `pydantic-skills` (Pydantic/Logfire/Pydantic AI), `mongodb-agent-skills` (MongoDB/Atlas), `docker-skills` (container build, Compose, sandboxes and Docker Agents), `auth0-agent-skills` (authentication integration with behavioural evals) and `elastic-agent-skills` (Elasticsearch, Kibana and observability). No install recipe was added.
+- Catalog grows from 256 to 261 entries: 52 installable/configurable integrations and 209 reference-only tools. Installable counts, the 18 LSP entries, the profiles, the source pins and every install recipe are unchanged; `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+- Stars, push timestamps, SPDX licences and default branches come from `gh api repos/<owner>/<repo>`, refreshed before the write and again before the commit; the search API's `stargazers_count` was used only as a discovery signal. All 49 GitHub blob links in the five evidence lists were checked against each repository's recursive git tree; all five default branches are `main`. The base was taken from `git pull --rebase origin main` (HEAD `520eac0`, PR #58, a 256-entry catalog).
