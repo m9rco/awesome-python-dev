@@ -1334,6 +1334,13 @@ Catalogue additions from the 2026-12-08 candidate review.
   name from `date +%Y%m%d`, while `checked_at`, `reviewed_at` and every
   document date are 2026-12-08.
 
+
+Catalogue additions from the 2026-12-12 candidate review.
+
+- Added three reference-only entries: `flutter-agent-plugins` (official Flutter skills, MCP configuration and rules, 3,242 stars, BSD-3-Clause), `api-shadow` (record/replay/diff real HTTP traffic to catch API contract regressions, 1 star, MIT) and `ghoststate` (delta-debug hidden workspace state that makes tests pass, 0 stars, MIT). No install recipe, plugin activation, proxy or MCP session was run.
+- Catalog grows from 261 to 264 entries: 52 installable/configurable integrations and 212 reference-only tools. Installable counts, the 18 LSP entries, profiles, source pins and release assets are unchanged; `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+- Metadata came from individual `gh api repos/<owner>/<repo>` queries, refreshed before the write and again before the commit. All three repositories use `main`; evidence links were checked against recursive git trees and authenticated `/contents?ref=main` requests. The base is `8746488` (PR #59), and the scan branch, `checked_at` and document dates all use 2026-12-12 in both CST and UTC.
+
 Catalogue additions from the 2026-12-11 candidate review.
 
 - Added five reference-only, first-party Agent Skills corpora: `pydantic-skills` (Pydantic/Logfire/Pydantic AI), `mongodb-agent-skills` (MongoDB/Atlas), `docker-skills` (container build, Compose, sandboxes and Docker Agents), `auth0-agent-skills` (authentication integration with behavioural evals) and `elastic-agent-skills` (Elasticsearch, Kibana and observability). No install recipe was added.
