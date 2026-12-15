@@ -1341,8 +1341,16 @@ Catalogue additions from the 2026-12-12 candidate review.
 - Catalog grows from 261 to 264 entries: 52 installable/configurable integrations and 212 reference-only tools. Installable counts, the 18 LSP entries, profiles, source pins and release assets are unchanged; `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
 - Metadata came from individual `gh api repos/<owner>/<repo>` queries, refreshed before the write and again before the commit. All three repositories use `main`; evidence links were checked against recursive git trees and authenticated `/contents?ref=main` requests. The base is `8746488` (PR #59), and the scan branch, `checked_at` and document dates all use 2026-12-12 in both CST and UTC.
 
+
+
 Catalogue additions from the 2026-12-11 candidate review.
 
 - Added five reference-only, first-party Agent Skills corpora: `pydantic-skills` (Pydantic/Logfire/Pydantic AI), `mongodb-agent-skills` (MongoDB/Atlas), `docker-skills` (container build, Compose, sandboxes and Docker Agents), `auth0-agent-skills` (authentication integration with behavioural evals) and `elastic-agent-skills` (Elasticsearch, Kibana and observability). No install recipe was added.
 - Catalog grows from 256 to 261 entries: 52 installable/configurable integrations and 209 reference-only tools. Installable counts, the 18 LSP entries, the profiles, the source pins and every install recipe are unchanged; `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
 - Stars, push timestamps, SPDX licences and default branches come from `gh api repos/<owner>/<repo>`, refreshed before the write and again before the commit; the search API's `stargazers_count` was used only as a discovery signal. All 49 GitHub blob links in the five evidence lists were checked against each repository's recursive git tree; all five default branches are `main`. The base was taken from `git pull --rebase origin main` (HEAD `520eac0`, PR #58, a 256-entry catalog).
+
+Catalogue additions from the 2026-12-15 candidate review.
+
+- Five reference-only entries: `sentry-skills` (official Sentry Django access/performance and GHA security review skills), `prisma-skills` (official Prisma ORM 7/Postgres/Compute CLI and migration skills), `convex-agent-skills` (official Convex backend workflow skills), `unprompted` (web design direction protocol with 67 deterministic checks, an evidence gate and a six-tool MCP server) and `deterministic-agent-gates` (three skills with 13 zero-dependency Python verification gates and SARIF reconciliation).
+- All five are `install: null` / `kind: reference`; 49 evidence blob links were verified against recursive git trees and authenticated GitHub contents requests. The catalog now has 269 entries: 52 installable resources and 217 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
