@@ -13,6 +13,12 @@
   existing badges are preserved. CI validates discovery links, catalog parity,
   installable/reference boundaries and generated command IDs.
 
+Catalogue additions from the 2026-12-17 candidate review.
+
+- Five reference-only first-party Web/mobile toolkits: `netlify-skills`, `sanity-agent-toolkit`, `svelte-ai-tools`, `contentful-skills` and `expo-skills`, all in framework-best-practices, covering deployment/serverless workflows, content platforms, Svelte documentation/autofixing, Contentful integration and Expo/EAS development.
+- The catalog now has 279 entries: 52 installable resources and 227 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
 Catalogue additions from the 2026-12-16 candidate review.
 
 - Five reference-only first-party skill corpora: `datadog-skills`, `clickhouse-skills`, `langfuse-skills`, `dbt-agent-skills` and `astronomer-agents`, all in framework-best-practices, covering observability, OLAP, LLM evaluation, analytics transformation and Airflow orchestration.
