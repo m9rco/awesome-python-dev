@@ -13,6 +13,12 @@
   existing badges are preserved. CI validates discovery links, catalog parity,
   installable/reference boundaries and generated command IDs.
 
+Catalogue additions from the 2026-12-18 candidate review.
+
+- Five reference-only entries: four first-party framework corpora (`resend-skills`, `pulumi-agent-skills`, `grafana-skills`, `box-skills`) in framework-best-practices and one agent-facing Web-UI lint rule pack (`outtrue`) in engineering-rules.
+- The catalog now has 284 entries: 52 installable resources and 232 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
 Catalogue additions from the 2026-12-17 candidate review.
 
 - Five reference-only first-party Web/mobile toolkits: `netlify-skills`, `sanity-agent-toolkit`, `svelte-ai-tools`, `contentful-skills` and `expo-skills`, all in framework-best-practices, covering deployment/serverless workflows, content platforms, Svelte documentation/autofixing, Contentful integration and Expo/EAS development.
