@@ -13,6 +13,12 @@
   existing badges are preserved. CI validates discovery links, catalog parity,
   installable/reference boundaries and generated command IDs.
 
+Catalogue additions from the 2026-12-19 candidate review.
+
+- Five reference-only entries across five lanes: `cypress-skills` (Cypress's first-party test-authoring skills and Cloud MCP) and `mongodb-mcp` (official MongoDB MCP server) extend the framework/MCP coverage; `fast-anything` adds an agent-driven Python performance workbench; `browser-pilot` adds driver-free interactive browser QA; and `indra` adds a multi-agent, verification-first security review harness.
+- The catalog now has 289 entries: 52 installable resources and 237 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
 Catalogue additions from the 2026-12-18 candidate review.
 
 - Five reference-only entries: four first-party framework corpora (`resend-skills`, `pulumi-agent-skills`, `grafana-skills`, `box-skills`) in framework-best-practices and one agent-facing Web-UI lint rule pack (`outtrue`) in engineering-rules.
