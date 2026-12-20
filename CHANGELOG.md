@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Catalogue additions from the 2026-12-20 candidate review.
+
+- Five reference-only entries across five lanes: `nanolize` (NVIDIA repo-distillation skill with a headless MCP/multi-agent workflow) and `saidso` (deterministic hook auditing agent corner-cutting) open two new lanes; `python-pro` adds a local Python strict-typing toolchain (MCP + LSP + plugin); `pycodemode` adds typed-Python Code Mode over MCP tools; and `octoflow-gate` adds a diff-scoped multi-language quality gate.
+- The catalog now has 294 entries: 52 installable resources and 242 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
 - Agent discovery: generated `llms.txt`, per-page Markdown counterparts, a
   source-attributed JSON catalog and an Agent integration guide. Discovery links
   preserve custom domains and project subpaths; source snapshots are explicitly
