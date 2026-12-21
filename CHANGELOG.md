@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Catalogue additions from the 2026-12-21 candidate review.
+
+- Five reference-only entries across five lanes: `pyvoyant` (non-stopping Python process diagnosis over MCP) and `keelpin` (consumer-owned behavioral lockfile for dependency bumps) open two new Python-toolchain lanes; `cloudflare-security-audit` adds Cloudflare's official reproducible audit workflow; `qdrant-skills` and `pinecone-skills` add first-party vector-search corpora.
+- The catalog now has 299 entries: 52 installable resources and 247 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
 Catalogue additions from the 2026-12-20 candidate review.
 
 - Five reference-only entries across five lanes: `nanolize` (NVIDIA repo-distillation skill with a headless MCP/multi-agent workflow) and `saidso` (deterministic hook auditing agent corner-cutting) open two new lanes; `python-pro` adds a local Python strict-typing toolchain (MCP + LSP + plugin); `pycodemode` adds typed-Python Code Mode over MCP tools; and `octoflow-gate` adds a diff-scoped multi-language quality gate.
