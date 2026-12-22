@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Catalogue additions from the 2026-12-22 candidate review.
+
+- Five reference-only entries across five lanes: `spannercg` adds Google Cloud's shared, SCIP-aware code-graph MCP server; `pdd-kit` adds GitHub Next's proof-driven development skills and CI verification workflow; `tear` adds deterministic model-based testing driven by an Agent Skill; `rhinotape` adds Python pytest cassette replay for LLM HTTP/SSE traffic; and `fastapi-bugbench` adds a live Dockerized FastAPI debugging benchmark with CI patch regrading.
+- The catalog now has 304 entries: 52 installable resources and 252 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
 Catalogue additions from the 2026-12-21 candidate review.
 
 - Five reference-only entries across five lanes: `pyvoyant` (non-stopping Python process diagnosis over MCP) and `keelpin` (consumer-owned behavioral lockfile for dependency bumps) open two new Python-toolchain lanes; `cloudflare-security-audit` adds Cloudflare's official reproducible audit workflow; `qdrant-skills` and `pinecone-skills` add first-party vector-search corpora.
