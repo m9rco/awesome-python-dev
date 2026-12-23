@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Catalogue additions from the 2026-12-23 candidate review.
+
+- Five reference-only entries across five lanes: `quantum-safe` adds a verified post-quantum cryptography migration Agent Skill; `greenlight` adds a zero-dependency Python CI critical-path profiler with an anti-cheat test-integrity gate; `rigdiff` opens an agent setup fingerprint diff and session-to-Git attribution lane; `delete-claude-code` adds reversible one-command harness configuration migration; and `uxe-skills` adds runnable Web UI motion/interaction recipes with deterministic lint hooks.
+- The catalog now has 309 entries: 52 installable resources and 257 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
 Catalogue additions from the 2026-12-22 candidate review.
 
 - Five reference-only entries across five lanes: `spannercg` adds Google Cloud's shared, SCIP-aware code-graph MCP server; `pdd-kit` adds GitHub Next's proof-driven development skills and CI verification workflow; `tear` adds deterministic model-based testing driven by an Agent Skill; `rhinotape` adds Python pytest cassette replay for LLM HTTP/SSE traffic; and `fastapi-bugbench` adds a live Dockerized FastAPI debugging benchmark with CI patch regrading.
