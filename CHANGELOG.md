@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Catalogue additions from the 2026-12-24 candidate review.
+
+- Five reference-only entries across four lanes: `skillreach` adds reachability-ranked security auditing of installed agent skills; `agentaudit` adds a pre-open cloned-repo supply-chain scanner for hidden tasks, hooks and MCP configs; `copilot-hook-broker` opens persistent LSP/MCP diagnostics across short-lived Copilot CLI hooks; `modulator` adds event-driven runtime rules, completion gates and isolated review; and `anyface` turns one type-hinted Python function into a CLI, web form, REST API and MCP tool.
+- - The catalog now has 314 entries: 52 installable resources and 257 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
 Catalogue additions from the 2026-12-23 candidate review.
 
 - Five reference-only entries across five lanes: `quantum-safe` adds a verified post-quantum cryptography migration Agent Skill; `greenlight` adds a zero-dependency Python CI critical-path profiler with an anti-cheat test-integrity gate; `rigdiff` opens an agent setup fingerprint diff and session-to-Git attribution lane; `delete-claude-code` adds reversible one-command harness configuration migration; and `uxe-skills` adds runnable Web UI motion/interaction recipes with deterministic lint hooks.
