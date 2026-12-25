@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Catalogue additions from the 2026-12-25 candidate review (branch `feat/catalog-daily-20261225`, checked_at 2026-12-25).
+
+- Five reference-only entries across five lanes: `mcpfs` mounts MCP servers as a read-only FUSE/virtio-fs filesystem; `shift` runs competing patches in parallel worktrees with independent tests; `go-anything` ports apps to Go with a per-step FFI behavioral parity gate; `semsec` ships 262 Semgrep rules for Python/Web and vibe-coded apps; and `probebox` verifies agent data leaks with out-of-band forensic probes and a fail-closed MCP audit proxy.
+- The catalog now has 319 entries: 52 installable resources and 267 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
 Catalogue additions from the 2026-12-24 candidate review.
 
 - Five reference-only entries across four lanes: `skillreach` adds reachability-ranked security auditing of installed agent skills; `agentaudit` adds a pre-open cloned-repo supply-chain scanner for hidden tasks, hooks and MCP configs; `copilot-hook-broker` opens persistent LSP/MCP diagnostics across short-lived Copilot CLI hooks; `modulator` adds event-driven runtime rules, completion gates and isolated review; and `anyface` turns one type-hinted Python function into a CLI, web form, REST API and MCP tool.
