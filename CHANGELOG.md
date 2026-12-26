@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Catalogue additions from the 2026-12-26 candidate review (branch `feat/catalog-daily-20261226`, checked_at 2026-12-26).
+
+- Five reference-only entries across five lanes: `fastlsp` keeps language servers warm behind a four-tool MCP server; `cotouch` catches cross-layer omissions after a backend rename; `cc-harness-studio` designs, simulates and hook-tests an agent harness locally; `loglane` self-hosts OpenTelemetry-native service and agent observability with MCP; and `observability-mcp-bench` grades seven observability MCP servers on 65 real incident questions.
+- The catalog now has 324 entries: 52 installable resources and 272 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
 Catalogue additions from the 2026-12-25 candidate review (branch `feat/catalog-daily-20261225`, checked_at 2026-12-25).
 
 - Five reference-only entries across five lanes: `mcpfs` mounts MCP servers as a read-only FUSE/virtio-fs filesystem; `shift` runs competing patches in parallel worktrees with independent tests; `go-anything` ports apps to Go with a per-step FFI behavioral parity gate; `semsec` ships 262 Semgrep rules for Python/Web and vibe-coded apps; and `probebox` verifies agent data leaks with out-of-band forensic probes and a fail-closed MCP audit proxy.
