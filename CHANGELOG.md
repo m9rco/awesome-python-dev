@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Catalogue additions from the 2026-12-27 candidate review (branch `feat/catalog-daily-20261227`, checked_at 2026-12-27).
+
+- Five reference-only entries across five lanes: `mcp-use` adds a typed TypeScript/Python MCP Apps and Views framework with an embedded Inspector; `dagster-skills` and `langchain-skills` add first-party Python data-orchestration and Deep Agents/LangGraph skill corpora; `mitmora` exposes live HTTP(S)/WebSocket/TCP debugging-proxy flows through a loopback MCP server; and `sash` adds Windows-native command, search and exact-edit verification tooling plus a read-only MCP server.
+- The catalog now has 329 entries: 52 installable resources and 277 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
 Catalogue additions from the 2026-12-26 candidate review (branch `feat/catalog-daily-20261226`, checked_at 2026-12-26).
 
 - Five reference-only entries across five lanes: `fastlsp` keeps language servers warm behind a four-tool MCP server; `cotouch` catches cross-layer omissions after a backend rename; `cc-harness-studio` designs, simulates and hook-tests an agent harness locally; `loglane` self-hosts OpenTelemetry-native service and agent observability with MCP; and `observability-mcp-bench` grades seven observability MCP servers on 65 real incident questions.
