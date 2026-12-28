@@ -1,6 +1,6 @@
 # Curated catalog / 精选目录
 
-Reviewed **2026-12-27**, catalog schema **2**. **329 entries**, with **52 installable/configurable integrations** and **277 reference-only tools**. The installable set contains 24 skills, 6 rule packs, 20 MCP servers, and 2 MCP-to-LSP bridges. The 18 LSP entries comprise the two installable bridges (Serena, lsp-mcp-server), the three reference-only bridges (agent-lsp, mcpls, lspyx), and 13 standalone language-server references.
+Reviewed **2026-12-28**, catalog schema **2**. **334 entries**, with **52 installable/configurable integrations** and **282 reference-only tools**. The installable set contains 24 skills, 6 rule packs, 20 MCP servers, and 2 MCP-to-LSP bridges. The 18 LSP entries comprise the two installable bridges (Serena, lsp-mcp-server), the three reference-only bridges (agent-lsp, mcpls, lspyx), and 13 standalone language-server references.
 
 Stars are dated repository-level snapshots, not scores for individual skills or rules. Multiple entries from ECC, Superpowers, agent-skills, or another monorepo share the same repository evidence. The executable source of truth is [`catalog.json`](../src/awesome_python_dev/data/catalog.json); every entry records its source, license, review date, and installation status.
 
@@ -93,6 +93,7 @@ Profiles select relevant tools instead of loading every available rule and frame
 | [`loglane`](https://github.com/coreplanelabs/loglane) | Self-host OpenTelemetry-native logs, traces, metrics and agent cost/conversation observability on Cloudflare Workers/R2, with SQL, alerts and an MCP server for coding agents. | Reference only | 175 | MIT |
 | [`go-anything`](https://github.com/boracomet/go-anything) | Piece-by-piece migration to Go with FFI behavioral parity checks against the original app. | Reference only | 549 | MIT |
 | [`sash`](https://github.com/Fanglei-Liu/Sash) | Windows-native Rust CLI and read-only MCP server that accelerates coding-agent command execution, encoding-aware code search and exact edit verification with reusable command output. | Reference only | 80 | MIT |
+| [`validation-bench`](https://github.com/greptileai/validation-bench) | First-party benchmark for AI code reviewers: 168 merged pull requests with 1,046 labelled introduced bugs from 36 open-source repositories, plus Harbor tasks, grader, precision judge and reviewer harness. | Reference only | 11 | Apache-2.0 |
 
 ## Python, languages, and framework practices
 
@@ -163,6 +164,7 @@ Profiles select relevant tools instead of loading every available rule and frame
 | [`pinecone-skills`](https://github.com/pinecone-io/skills) | Official Pinecone Agent Skills for assistant setup, CLI, docs lookup, full-text search, MCP integration and n8n workflows. | Reference only | 17 | MIT |
 | [`dagster-skills`](https://github.com/dagster-io/skills) | First-party Agent Skills for building Dagster Python data pipelines, migrating Airflow DAGs and using community components, with eval baselines and Dagster+ MCP configuration. | Reference only | 221 | Apache-2.0 |
 | [`langchain-skills`](https://github.com/langchain-ai/langchain-skills) | First-party opinionated Agent Skills for Deep Agents, LangGraph and LangChain application development, LangSmith evaluation and Harbor benchmark engineering, with claim and eval CI. | Reference only | 1,414 | MIT |
+| [`encore-skills`](https://github.com/encoredev/skills) | First-party Agent Skills for building and deploying TypeScript, Python, Go and Rust backends with Encore Cloud SDK, including language-specific API references and a read-only AWS/GCP deployment assessment. | Reference only | 33 | Apache-2.0 |
 
 ## Security review and scanning
 
@@ -197,6 +199,7 @@ Profiles select relevant tools instead of loading every available rule and frame
 | [`agentaudit`](https://github.com/abdelrahmanwesamgad/agentaudit) | Read-only zero-dependency Rust scanner that checks a cloned repo before opening it in VS Code, Cursor or an AI agent for hidden auto-run tasks, disguised malware, hooks, risky MCP servers, permissions and exposed keys. | Reference only | 244 | MIT |
 | [`semsec`](https://github.com/RobustaStudio/semsec) | 262 Semgrep rules for Python/Web taint flows, 75-provider secrets and vibe-coded app mistakes. | Reference only | 213 | MIT |
 | [`probebox`](https://github.com/ShunyangLiu/probebox) | Out-of-band leak verification with deterministic oracles, a fail-closed MCP audit proxy and 17-client discovery. | Reference only | 10 | MIT |
+| [`rattle-guard`](https://github.com/Krshs90/rattle-guard) | Static contract auditor for Anthropic's Rattle that detects weak contracts, skipped proofs and agent-sneaked contract weakening, with 37 rules, MCP server, LSP, skill, GitHub Action and JSON/SARIF reports. | Reference only | 6 | MIT |
 
 ## Portable agent rules
 
@@ -221,6 +224,7 @@ Profiles select relevant tools instead of loading every available rule and frame
 | [`outtrue`](https://github.com/jakubkrehel/outtrue) | 81 Oxlint/ESLint rules that keep AI-generated web interfaces accessible and consistent across JSX, Tailwind, Svelte, Vue and Astro. | Reference only | 321 | MIT |
 | [`rigdiff`](https://github.com/Sabdikay/rigdiff) | Local agent-setup fingerprint diff and session-to-Git ledger with optional Claude Code/Codex hooks, generating single-variable comparison plans without model calls. | Reference only | 0 | Apache-2.0 |
 | [`delete-claude-code`](https://github.com/Carm1ne6/delete-claude-code) | Reversible one-command Python migrator for Claude Code setups (CLAUDE.md, rules, skills, commands, subagents, hooks, MCP, permissions) to Codex, Antigravity or Grok Bot with dry-run plan and byte-exact undo. | Reference only | 12 | MIT |
+| [`arbitra`](https://github.com/inaiat/arbitra) | Rust CLI and MCP server that turns recurring pull-request review feedback into version-controlled Markdown "traits" and checks human or AI-generated diffs against them with Tree-sitter context, SQLite caching and CI support. | Reference only | 3 | MIT |
 
 ## Documentation, browser, and MCP ecosystem
 
@@ -397,6 +401,7 @@ Profiles select relevant tools instead of loading every available rule and frame
 | [`rhinotape`](https://github.com/Hoaiduc195/rhinotape) | Record and replay LLM HTTP and SSE calls to Python pytest cassettes with deterministic offline assertions and an MCP surface. | Reference only | 8 | MIT |
 | [`cotouch`](https://github.com/Malommmm/cotouch) | Catch cross-layer omissions left by an AI edit - renamed backend fields still used in Vue/React views, MyBatis XML or scheduled jobs - with a local zero-dependency Python Skill, MCP server and gate. | Reference only | 17 | MIT |
 | [`anyface`](https://github.com/Tejo0507/anyface) | Turn one type-hinted Python function into a CLI, a web form, a REST API with OpenAPI docs and an MCP tool at once, with schemas derived from the same annotations. | Reference only | 16 | MIT |
+| [`wirecheck`](https://github.com/NAMAN-VERMA-02/wirecheck) | Zero-dependency static verifier for agent-written Python changes that catches invented methods, broken callers, unregistered modules, weakened tests and false "all tests pass" claims via CLI, Claude Code hook, MCP server and GitHub Action. | Reference only | 7 | MIT |
 
 ## Building MCP integrations
 
@@ -761,3 +766,13 @@ See [research and verification evidence](RESEARCH.md), [ECC migration details](E
 - **langchain-skills:** [Official Deep Agents and LangGraph authoring skills](https://github.com/langchain-ai/langchain-skills). Complementing `langfuse-skills` (tracing and migration), this first-party corpus bundles opinionated skills for Deep Agents, LangGraph, LangChain, LangSmith evaluation and Harbor benchmarks with Claude Code/Codex plugin manifests, official docs/API-reference MCP connections, a skills philosophy and CI that lints skills, checks code samples and verifies claims. Reference only: no plugin install or eval run. Caveats: 1,414 stars, MIT, created 2026-01-22 and pushed 2026-12-22; README flags early development and changing APIs. Category is `framework-best-practices`.
 - **mitmora:** [Hand live HTTP/TLS traffic to the agent over MCP](https://github.com/nomukii/Mitmora). Where `api-shadow` checks HTTP response contracts and `probebox` verifies real leaks out of band, this Rust interactive HTTP(S)/WebSocket/TCP debugging proxy pairs a desktop UI and CLI with mitmproxy-compatible filters, HAR/`.mitm` exports, sandboxed plugins and a loopback Streamable HTTP MCP server with read-only mode and Bearer token for live flow analysis. Reference only: no proxy or MCP endpoint run. Caveats: 104 stars, MIT, created 2026-12-15 and pushed 2026-12-23; Windows per-process capture is Windows-only. Category is `mcp-ecosystem`.
 - **sash:** [Windows-native command, search and exact-edit tooling for agents](https://github.com/Fanglei-Liu/Sash). Fills a Windows-specific gap with a Rust CLI for reliable quoting, encoding-aware search, reusable command output and byte-plan exact edit verification, plus a four-tool read-only MCP server (`sash_find`, `sash_show`, `sash_read`, `sash_verify`), ADRs and a release-trial eval suite; useful for CJK/UTF-8 Python/Web sources where PowerShell quoting corrupts patches. Reference only: no Windows binary or MCP smoke test run. Caveats: 80 stars, MIT, created 2026-12-13 and pushed 2026-12-24; Windows x64 only, unsigned executables with SHA256SUMS, author-reported benchmarks. Category is `delivery-workflows`.
+
+- **wirecheck:** [Verify what an agent claims it wired and tested in Python](https://github.com/NAMAN-VERMA-02/wirecheck). Where `snitch` spots weakened assertions, `failcast` selects pytest subsets and `heki`/`pyscn` apply static rule sets, this zero-dependency Python 3.11+ verifier parses the whole repository without executing code to catch invented members, broken callers, unregistered modules, placeholder bodies, test special-casing and false "all tests pass" claims, delivered as CLI, Claude Code hook, MCP server, pre-commit hook and GitHub Action.
+
+- **arbitra:** [Turn repeated review comments into version-controlled traits](https://github.com/inaiat/arbitra). Where `ratchet` compiles prose guardrails into hook-time lint rules, `rulebench` A/B tests rule efficacy and `trace2rules` audits session compliance, this Rust CLI and MCP server derives Markdown design traits (`.agents/traits/`) from recurring PR feedback and evaluates human or AI diffs against them with Tree-sitter context, literal line quotes and SQLite caching, including Python exception, SQL-injection and PII-logging traits.
+
+- **validation-bench:** [Grade the reviewer, not just the review](https://github.com/greptileai/validation-bench). Where `verdict-qa` governs QA conclusions across runs, `briefcheck` checks review citations and `secpriv-skill` ships a held-out security/privacy case set, Greptile's first-party benchmark supplies 168 merged PRs and 1,046 labelled introduced bugs from 36 open-source repositories, with Harbor tasks, grader, precision judge and Claude Code/Codex reviewer harnesses for measuring whether an AI code reviewer finds the bugs a PR actually introduced.
+
+- **encore-skills:** [Framework-declared backends with a read-only deployment assessment](https://github.com/encoredev/skills). Where `aws-agent-toolkit` and `microsoft-skills` teach cloud SDKs and `nestjs-skills`/`langchain-skills` cover other frameworks, this first-party corpus teaches Encore Cloud SDK API, auth, database, ClickHouse, cron, code review and MCP skills across Python, TypeScript, Go and Rust, plus a standalone no-credential AWS/GCP deployment comparison and an Encore v1 migration skill.
+
+- **rattle-guard:** [Audit the contract, not only the proof](https://github.com/Krshs90/rattle-guard). Where `pdd-kit` and `lean-verify` supply proof-driven development and counterexample finding, this static auditor targets agent cheating against Anthropic's Rattle: 37 rules find weak contracts, skipped proofs and proof-weakening diffs, generate wrong code a contract accepts, lock human-only contracts and emit exact edits in JSON/SARIF with MCP, LSP, skill, editor plugins and CI Action.

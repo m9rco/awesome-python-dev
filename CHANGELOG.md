@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Catalogue additions from the 2026-12-28 candidate review (branch `feat/catalog-daily-20261228`, checked_at 2026-12-28).
+
+- Five reference-only entries across five lanes: `wirecheck` statically verifies agent-written Python wiring and test-run claims; `arbitra` turns recurring PR review feedback into version-controlled Markdown traits checked via CLI/MCP/CI; `validation-bench` is Greptile's first-party 168-PR / 1,046-bug code-review benchmark with Harbor tasks and graders; `encore-skills` supplies first-party Python/TS/Go/Rust backend skills plus a read-only AWS/GCP deployment assessment; `rattle-guard` audits weak contracts and agent cheating against Anthropic's Rattle with MCP, LSP and SARIF.
+- The catalog now has 334 entries: 52 installable resources and 282 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
 Catalogue additions from the 2026-12-27 candidate review (branch `feat/catalog-daily-20261227`, checked_at 2026-12-27).
 
 - Five reference-only entries across five lanes: `mcp-use` adds a typed TypeScript/Python MCP Apps and Views framework with an embedded Inspector; `dagster-skills` and `langchain-skills` add first-party Python data-orchestration and Deep Agents/LangGraph skill corpora; `mitmora` exposes live HTTP(S)/WebSocket/TCP debugging-proxy flows through a loopback MCP server; and `sash` adds Windows-native command, search and exact-edit verification tooling plus a read-only MCP server.
