@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+Catalogue additions from the 2026-12-29 candidate review (branch `feat/catalog-daily-20261229`, checked_at 2026-12-29).
+
+- Five reference-only entries across five lanes: `tricut` adds a five-tier Lethal Trifecta attack graph with exact Min-Cut severance, native hooks and an L7 MCP/LLM proxy; `pincullis` pins MCP tool definitions against post-approval rug pulls in a fail-closed gateway; `contextzero` diffs build logs into diagnostic counts, packed context and PR summaries; `graftdeck` self-hosts iOS/Android device farms with about 100 MCP tools and an Appium/WebDriver gateway; `cra-copilot` generates EU Cyber Resilience Act SBOM, OSV/KEV and Claude reachability-triage evidence.
+- The catalog now has 339 entries: 52 installable resources and 287 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
+
 Catalogue additions from the 2026-12-28 candidate review (branch `feat/catalog-daily-20261228`, checked_at 2026-12-28).
 
 - Five reference-only entries across five lanes: `wirecheck` statically verifies agent-written Python wiring and test-run claims; `arbitra` turns recurring PR review feedback into version-controlled Markdown traits checked via CLI/MCP/CI; `validation-bench` is Greptile's first-party 168-PR / 1,046-bug code-review benchmark with Harbor tasks and graders; `encore-skills` supplies first-party Python/TS/Go/Rust backend skills plus a read-only AWS/GCP deployment assessment; `rattle-guard` audits weak contracts and agent cheating against Anthropic's Rattle with MCP, LSP and SARIF.
