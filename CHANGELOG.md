@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+Catalogue additions from the 2026-12-30 candidate review (branch `feat/catalog-daily-20261230`, checked_at 2026-12-30).
+
+- Five reference-only entries across five lanes: `agent-device` adds Callstack's cross-platform CLI/MCP/Node device layer for live-app verification; `pkgpls` resolves failed Linux builds to signed distro packages; `ai-site-check` checks AI-built Web sites for dead backends, no-op forms and leaked keys before launch; `pytest-shakedown` reproduces flaky pytest failures from GitHub Actions with a controlled sweep; `pysci-auditor` audits Python/ML silent bugs read-only over MCP with a sandboxed dynamic probe.
+- The catalog now has 344 entries: 52 installable resources and 292 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
+
 Catalogue additions from the 2026-12-29 candidate review (branch `feat/catalog-daily-20261229`, checked_at 2026-12-29).
 
 - Five reference-only entries across five lanes: `tricut` adds a five-tier Lethal Trifecta attack graph with exact Min-Cut severance, native hooks and an L7 MCP/LLM proxy; `pincullis` pins MCP tool definitions against post-approval rug pulls in a fail-closed gateway; `contextzero` diffs build logs into diagnostic counts, packed context and PR summaries; `graftdeck` self-hosts iOS/Android device farms with about 100 MCP tools and an Appium/WebDriver gateway; `cra-copilot` generates EU Cyber Resilience Act SBOM, OSV/KEV and Claude reachability-triage evidence.
