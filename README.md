@@ -17,7 +17,7 @@ Find useful, established GitHub projects for AI assisted development, then insta
 
 The installer is written in Python, with a dedicated Python toolkit. The collection also serves web and general software development across **Claude Code, Codex, Cursor, VS Code Copilot, and OpenCode**.
 
-The repository catalog includes **339 entries**: **52 installable resources** (24 skills, 6 rule packs, 20 MCP servers, and 2 LSP bridges) and **287 references** (agent-lsp, mcpls, lspyx, 13 native language servers, and 266 other tools). Choose from **11 profiles** across **5 coding agents**. Repository `main` may include unreleased additions; `apd list --json` reports the catalog in your installed runtime.
+The repository catalog includes **344 entries**: **52 installable resources** (24 skills, 6 rule packs, 20 MCP servers, and 2 LSP bridges) and **292 references** (agent-lsp, mcpls, lspyx, 13 native language servers, and 271 other tools). Choose from **11 profiles** across **5 coding agents**. Repository `main` may include unreleased additions; `apd list --json` reports the catalog in your installed runtime.
 
 ## Contents
 
