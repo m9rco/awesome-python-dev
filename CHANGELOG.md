@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+Catalogue additions from the 2026-12-31 candidate review (branch `feat/catalog-daily-20261231`, checked_at 2026-12-31).
+
+- Five reference-only entries across five lanes: `pg-aiguide` adds Timescale's official version-aware PostgreSQL skills, docs and MCP server; `siv` adds Z3-backed architecture invariant and rule-conflict verification; `grasp` mines existing codebase conventions into tested rules for agents and CI; `agent-migrations` ships fixture-verified framework-upgrade playbooks with codemods and a verification gate; `vlie` adds native JVM-free Java/Kotlin LSP and MCP code intelligence.
+- The catalog now has 349 entries: 52 installable resources and 297 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
+
 Catalogue additions from the 2026-12-30 candidate review (branch `feat/catalog-daily-20261230`, checked_at 2026-12-30).
 
 - Five reference-only entries across five lanes: `agent-device` adds Callstack's cross-platform CLI/MCP/Node device layer for live-app verification; `pkgpls` resolves failed Linux builds to signed distro packages; `ai-site-check` checks AI-built Web sites for dead backends, no-op forms and leaked keys before launch; `pytest-shakedown` reproduces flaky pytest failures from GitHub Actions with a controlled sweep; `pysci-auditor` audits Python/ML silent bugs read-only over MCP with a sandboxed dynamic probe.
