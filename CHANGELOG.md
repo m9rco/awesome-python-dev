@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+Catalogue additions from the 2027-01-01 candidate review (branch `feat/catalog-daily-20270101`, checked_at 2027-01-01).
+
+- Five reference-only entries across five lanes: `swelsp` installs Serena-backed semantic navigation and non-blocking hooks into Claude Code/Codex/OpenCode; `goplsd` shares one per-user gopls index across Go worktrees via MCP and editor LSP; `porism` pins TLA+/Lean formal business rules to real test cases as known violations; `constare` replays TOML policy cases into the real Claude Code binary to verify permissions, hooks and sandbox settings; `hostside` isolates agent code in per-client Firecracker microVMs with host-side capability gates.
+- The catalog now has 354 entries: 52 installable resources and 302 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
+
 Catalogue additions from the 2026-12-31 candidate review (branch `feat/catalog-daily-20261231`, checked_at 2026-12-31).
 
 - Five reference-only entries across five lanes: `pg-aiguide` adds Timescale's official version-aware PostgreSQL skills, docs and MCP server; `siv` adds Z3-backed architecture invariant and rule-conflict verification; `grasp` mines existing codebase conventions into tested rules for agents and CI; `agent-migrations` ships fixture-verified framework-upgrade playbooks with codemods and a verification gate; `vlie` adds native JVM-free Java/Kotlin LSP and MCP code intelligence.
