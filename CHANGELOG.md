@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+Catalogue additions from the 2027-01-02 candidate review (branch `feat/catalog-daily-20270102`, checked_at 2027-01-02).
+
+- Five reference-only entries across five lanes: `impeccable` adds portable design-vocabulary skills, critique, audit and a 63-rule deterministic Web UI slop detector; `reverse-api-engineer` turns website network requests into typed API clients for coding agents with hidden credentials; `skipatlas` compares JUnit XML across CI jobs to expose pytest tests that never ran or began skipping on one platform; `is-agent-ready` audits and fixes WebMCP, A2A Agent Card and citation surfaces for agent-facing websites; `leanloopbench` replays ten real Lean agent sessions to benchmark `lean-lsp-mcp` against LeanWarp.
+- The catalog now has 359 entries: 52 installable resources and 307 references.
+- `docs/CATALOG.md`, `docs/RESEARCH.md` and both READMEs were updated in the same change.
+
+
 Catalogue additions from the 2027-01-01 candidate review (branch `feat/catalog-daily-20270101`, checked_at 2027-01-01).
 
 - Five reference-only entries across five lanes: `swelsp` installs Serena-backed semantic navigation and non-blocking hooks into Claude Code/Codex/OpenCode; `goplsd` shares one per-user gopls index across Go worktrees via MCP and editor LSP; `porism` pins TLA+/Lean formal business rules to real test cases as known violations; `constare` replays TOML policy cases into the real Claude Code binary to verify permissions, hooks and sandbox settings; `hostside` isolates agent code in per-client Firecracker microVMs with host-side capability gates.
